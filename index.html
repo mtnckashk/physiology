@@ -1,0 +1,1128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>68W - Physiology Exam Prep</title>
+<style>
+:root {
+  --bg: #f3f6f5;
+  --card: #ffffff;
+  --text: #1c3032;
+  --muted: #647779;
+  --green: #285e59;
+  --border: #dce5e2;
+}
+* { box-sizing: border-box; }
+html { color-scheme: light; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: #172b2d;
+  font-family: Arial, sans-serif;
+}
+/* Explicit foreground colors keep labels readable in dark-mode browsers too. */
+button, nav button, .tile, .option, .panel, details, summary, label, input {
+  color: #172b2d !important;
+}
+button, nav button, .tile, .option { -webkit-text-fill-color: #172b2d; }
+nav button.active, .primary {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff;
+}
+.muted { color: #46595c !important; }
+.feedback { color: #172b2d !important; }
+.feedback p, .feedback b { color: #172b2d !important; }
+.option:disabled { color: #172b2d !important; -webkit-text-fill-color: #172b2d; }
+header {
+  background: #193b40;
+  color: white;
+  padding: 35px 20px;
+}
+header, main, nav { max-width: 1000px; margin: auto; }
+header h1 { font-size: 34px; margin: 12px 0; }
+header p { color: #d8e9e3; }
+nav {
+  display: flex;
+  gap: 7px;
+  padding: 15px;
+  overflow-x: auto;
+}
+nav button, button {
+  cursor: pointer;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 11px 14px;
+}
+nav button { white-space: nowrap; background: white; }
+nav button.active, .primary {
+  background: var(--green);
+  color: white;
+}
+main { padding: 15px; }
+.panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 17px;
+  margin-bottom: 12px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+  gap: 12px;
+}
+.tile {
+  background: white;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: left;
+}
+.tile:hover { border-color: var(--green); }
+.muted { color: var(--muted); }
+.term {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin: 10px 0;
+}
+.option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: white;
+  margin: 8px 0;
+}
+.option.selected { border: 2px solid var(--green); }
+.correct { background: #e0f3e8; }
+.wrong { background: #fce6e3; border-color: #b94a48; }
+.option.correct { background: #e0f3e8; border: 2px solid #399b84; }
+.option.wrong { background: #fce6e3; border: 2px solid #c65b55; }
+.feedback { border-radius: 9px; padding: 13px; margin: 14px 0; border: 1px solid var(--border); }
+.feedback.good { background: #e8f5ed; border-color: #8bc5a0; }
+.feedback.bad { background: #fff0ed; border-color: #e2a39b; }
+.option:disabled { cursor: default; opacity: 1; }
+.exam-meta { display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; }
+.exam-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+.progress {
+  height: 7px;
+  background: var(--border);
+  border-radius: 8px;
+  margin: 12px 0;
+}
+.progress div {
+  height: 100%;
+  background: #399b84;
+}
+footer {
+  text-align: center;
+  color: var(--muted);
+  padding: 25px;
+  font-size: 12px;
+}
+
+.term-name { font-size: 16px; }
+.term p { margin: 5px 0; line-height: 1.5; }
+.term .term-short { color: #46595c !important; margin-top: 3px; }
+.term .lab { color: var(--green); }
+.term .term-detail { display: none; margin-top: 4px; }
+.term.open .term-detail, .mode-precise .term .term-detail { display: block; }
+.mode-precise .more-btn { display: none; }
+.more-btn { padding: 6px 10px; font-size: 13px; margin-top: 4px; }
+.mode-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 8px 0 4px; }
+.mode-row .muted { font-size: 13px; flex: 1 1 260px; }
+.mode-btn { padding: 8px 14px; }
+.tile.plain { cursor: default; }
+.grid .tile p { margin: 3px 0; }
+
+.badge { display: inline-block; background: #e8efec; border: 1px solid var(--border); border-radius: 999px; padding: 3px 10px; font-size: 12px; color: #285e59; font-weight: bold; margin: 4px 0 8px; }
+.vignette { background: #f7faf9; border-left: 4px solid var(--green); padding: 10px 12px; border-radius: 6px; margin: 6px 0 10px; line-height: 1.5; }
+.why { margin: 6px 0 0 0; padding-left: 20px; }
+.why li { margin: 5px 0; line-height: 1.5; }
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 12px 0; }
+.step { background: white; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 13px; cursor: pointer; max-width: 270px; text-align: left; line-height: 1.35; }
+.step.active { border-color: var(--green); background: #e8f5ed; box-shadow: inset 0 0 0 1px var(--green); }
+.arrow { color: #7d8f8f; font-weight: bold; }
+.step-detail { background: #f7faf9; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin: 10px 0; }
+.step-detail p { margin: 6px 0 0; line-height: 1.5; }
+.picker { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
+.picker button { padding: 7px 10px; font-size: 13px; }
+.picker button.on { background: var(--green); color: #ffffff !important; -webkit-text-fill-color: #ffffff; border-color: var(--green); }
+.sim-field { margin: 10px 0; }
+.sim-field label { display: block; margin-bottom: 4px; }
+.sim-field input[type=range] { width: 100%; }
+.sim-check { display: flex; gap: 8px; align-items: center; margin: 8px 0; }
+.sim-out { display: grid; grid-template-columns: repeat(auto-fit,minmax(140px,1fr)); gap: 8px; margin: 10px 0; }
+.io { background: #f7faf9; border: 1px solid var(--border); border-radius: 8px; padding: 10px; }
+.io b { display: block; font-size: 22px; line-height: 1.2; }
+.io .muted { font-size: 12px; }
+.cmap .node { cursor: pointer; }
+.cmap .node rect { fill: #ffffff; stroke: #c9d8d4; stroke-width: 1.5; }
+.cmap .node.sel rect { fill: #e8f5ed; stroke: #285e59; stroke-width: 2.5; }
+.cmap .node text { fill: #172b2d; font-size: 11px; font-family: Arial, sans-serif; }
+.cmap .edge { stroke: #cfded9; stroke-width: 1.6; }
+.cmap .edge.on { stroke: #285e59; stroke-width: 2.4; }
+.cond .st { cursor: pointer; }
+.cond .st rect { fill: #ffffff; stroke: #c9d8d4; stroke-width: 1.5; }
+.cond .st.sel rect { fill: #e8f5ed; stroke: #285e59; stroke-width: 2.5; }
+.cond .st text { fill: #172b2d; font-family: Arial, sans-serif; font-size: 11px; }
+.cond .edge { stroke: #cfded9; stroke-width: 1.6; }
+.loop .lnode { cursor: pointer; }
+.loop text { font-family: Arial, sans-serif; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>68W · U.S. ARMY</div>
+  <h1>PHYSIOLOGY<br>EXAM PREP</h1>
+  <p>Your interactive Combat Medic study guide.</p>
+  <div class="grid">
+    <div>11<br>Body systems</div>
+    <div>74<br>Definitions</div>
+    <div>88<br>Exam questions</div>
+  </div>
+</header>
+
+<nav id="navigation">
+  <button class="active" data-page="home">Overview</button>
+  <button data-page="systems">Body Systems</button>
+  <button data-page="terms">Terminology</button>
+  <button data-page="mech">Mechanisms</button>
+  <button data-page="connect">Connections</button>
+  <button data-page="diagrams">Diagrams</button>
+  <button data-page="sims">Simulations</button>
+  <button data-page="vitals">Vital Signs</button>
+  <button data-page="shock">Shock & Trauma</button>
+  <button data-page="quiz">Exam</button>
+  <button data-page="cards">Flashcards</button>
+</nav>
+
+<main id="content"></main>
+
+<footer>
+  68W PHYSIOLOGY STUDY HUB · EDUCATIONAL RESOURCE
+</footer>
+
+<script>
+const systems = [
+["Cardiovascular","Heart, arteries, veins and capillaries.",
+"Transports blood, oxygen, nutrients and waste.",
+"Perfusion, cardiac output, stroke volume, hemorrhage.",
+"Inadequate circulation can cause tissue hypoxia."],
+["Respiratory","Nose, pharynx, larynx, trachea, bronchi and alveoli.",
+"Moves air and exchanges oxygen and carbon dioxide.",
+"Ventilation, respiration, oxygenation, hypoxia, apnea.",
+"Airway obstruction impairs gas exchange."],
+["Nervous","Brain, spinal cord and peripheral nerves.",
+"Controls and coordinates body functions.",
+"CNS, PNS, GCS, syncope, seizure, paresthesia.",
+"Impaired cerebral perfusion can alter consciousness."],
+["Endocrine","Pituitary, thyroid, adrenal glands and pancreas.",
+"Regulates body functions through hormones.",
+"Insulin, glucagon, hyperglycemia, hypoglycemia.",
+"Hormones regulate glucose and metabolism."],
+["Digestive","Mouth, esophagus, stomach, intestines, liver and pancreas.",
+"Breaks down food and absorbs nutrients.",
+"Peristalsis, digestion, absorption, hematemesis, melena.",
+"Abdominal trauma may cause internal bleeding."],
+["Urinary","Kidneys, ureters, bladder and urethra.",
+"Removes waste and regulates fluids and electrolytes.",
+"Nephron, filtration, oliguria, anuria, hematuria.",
+"Kidneys regulate fluid and acid-base balance."],
+["Musculoskeletal","Bones, muscles, joints, ligaments and tendons.",
+"Supports the body and enables movement.",
+"Fracture, sprain, strain, dislocation, crepitus.",
+"Injuries may damage vessels and nerves."],
+["Integumentary","Skin, hair, nails and glands.",
+"Protects the body and regulates temperature.",
+"Epidermis, dermis, abrasion, laceration, avulsion.",
+"Skin findings help assess perfusion."],
+["Immune/Lymphatic","Lymph nodes, spleen, thymus and vessels.",
+"Defends against infection and returns tissue fluid.",
+"Pathogen, antigen, antibody, inflammation, sepsis.",
+"Dysregulated immune responses can cause organ dysfunction."],
+["Reproductive","Ovaries, uterus, testes and associated structures.",
+"Supports reproduction and produces hormones.",
+"Fertilization, gestation, reproductive hormones.",
+"Relevant to pregnancy and childbirth emergencies."],
+["Skeletal","Bones, joints and bone marrow.",
+"Provides support and protects organs.",
+"Axial skeleton, appendicular skeleton, hematopoiesis.",
+"Fractures can cause bleeding and neurovascular injury."]
+];
+
+const terms = [
+{"t": "Anatomy", "s": "Study of body structures.", "d": "The study of the structure of the body and the relationships between its parts, covering gross (visible) anatomy, microscopic anatomy (histology) and developmental anatomy.", "m": "Organized by level of organization: cells, tissues, organs, organ systems, organism.", "c": "Naming where a structure sits and what it lies next to, e.g. the heart sits in the mediastinum between the lungs.", "x": "Anatomy is structure; physiology is function. Exam items routinely swap the two words."},
+{"t": "Physiology", "s": "Study of how the body functions.", "d": "The study of the normal functions of cells, tissues, organs and systems: what they do and the chemical and physical processes by which they do it.", "m": "Explains mechanisms rather than locations, e.g. how diaphragm contraction lowers intrathoracic pressure to draw air in.", "c": "Explaining how a value is produced, e.g. cardiac output = heart rate × stroke volume.", "x": "Physiology is normal function; pathophysiology is function altered by disease or injury."},
+{"t": "Pathophysiology", "s": "Study of altered body function caused by disease or injury.", "d": "The study of the functional changes that accompany disease, injury or abnormal conditions, linking a cause to the signs and symptoms a patient shows.", "m": "Reason in a chain: cause, then cellular or physiologic change, then sign or symptom.", "c": "Hemorrhage lowers preload, which lowers stroke volume, which lowers cardiac output, which produces tachycardia and later hypotension.", "x": "It is neither the disease name nor its anatomy; it is the functional mechanism in between."},
+{"t": "Homeostasis", "s": "Maintenance of a relatively stable internal environment.", "d": "The body's ability to hold internal conditions such as temperature, pH, glucose, osmolality, blood pressure and electrolyte levels within the range cells can tolerate, despite changes outside the body.", "m": "Mostly negative feedback: a sensor detects deviation, a control center compares it with a set point, and an effector reverses the change. Positive feedback amplifies a change instead, as in labor contractions and clotting.", "c": "Sweating and skin vasodilation when core temperature rises; insulin release when glucose rises.", "x": "Homeostasis is a dynamic equilibrium, not a fixed constant, and stable does not mean unchanging."},
+{"t": "Metabolism", "s": "All chemical reactions occurring in the body.", "d": "The total of the chemical reactions in the body, divided into catabolism (breaking larger molecules down to release energy) and anabolism (building molecules using energy).", "m": "ATP is the shared energy currency. Aerobic metabolism yields far more ATP per glucose molecule than anaerobic glycolysis, which leaves lactate behind.", "c": "Cellular hypoxia shifts metabolism toward anaerobic pathways and lactate rises.", "x": "Metabolism is not digestion. Digestion is only the breakdown and absorption step that supplies metabolism."},
+{"t": "Perfusion", "s": "Delivery of blood to tissues.", "d": "Flow of blood through the microcirculation (arterioles, capillaries, venules) sufficient to deliver oxygen, nutrients and hormones to cells and to remove carbon dioxide and metabolic waste.", "m": "Needs three things: adequate cardiac output, adequate vascular tone to maintain pressure, and a working capillary bed. Perfusion pressure is roughly mean arterial pressure minus tissue pressure.", "c": "Warm, dry, pink skin with capillary refill of 2 seconds or less suggests adequate peripheral perfusion. Cool, mottled skin with delayed refill suggests poor perfusion.", "x": "Perfusion is not blood pressure and not oxygen saturation. Pressure can look acceptable while regional perfusion fails, and saturation can be normal with poor flow."},
+{"t": "Stroke volume", "s": "Blood ejected by one ventricle per beat.", "d": "The volume of blood ejected by one ventricle during a single contraction, typically about 60 to 100 mL at rest in adults.", "m": "Set by preload, afterload and contractility. It falls when preload falls (hemorrhage) or contractility falls (pump failure) and rises modestly as preload rises, up to a limit.", "c": "In blood loss, a falling stroke volume is offset by a rising heart rate, which narrows the pulse pressure before blood pressure drops.", "x": "Stroke volume is per beat; cardiac output is per minute; ejection fraction is the percentage of end-diastolic volume ejected."},
+{"t": "Cardiac output", "s": "Blood pumped by one ventricle per minute.", "d": "The volume of blood ejected by one ventricle per minute; cardiac output = heart rate × stroke volume.", "m": "About 4 to 8 L/min at rest in adults and rises with demand. Because CO = HR × SV, a falling stroke volume can be hidden by a rising heart rate until that compensation runs out.", "c": "Heart rate 80/min with stroke volume 60 mL gives 4,800 mL/min, or 4.8 L/min.", "x": "Cardiac output is volume per minute; cardiac index is output per body surface area; stroke volume is per beat."},
+{"t": "Preload", "s": "Filling stretch on the ventricle before it contracts.", "d": "The degree of ventricular stretch at end-diastole, reflecting the volume and pressure of blood in the ventricle just before contraction.", "m": "Within limits, more preload means more stroke volume (the Frank-Starling relationship). Too little preload (hemorrhage, dehydration) lowers output; too much (heart failure, fluid overload) causes congestion.", "c": "Flat neck veins, dry mucous membranes and low output suggest low preload; distended neck veins, crackles and edema suggest high preload.", "x": "Preload is filling and stretch; afterload is resistance to ejection; contractility is the pump's intrinsic strength."},
+{"t": "Afterload", "s": "Resistance the ventricle must overcome to eject blood.", "d": "The load against which the ventricle must contract to open the valve and eject blood, determined largely by systemic vascular resistance and arterial pressure, plus valve resistance.", "m": "Higher afterload means less stroke volume for the same contractility and more myocardial oxygen demand. Lowering afterload raises output in some failing hearts.", "c": "A patient with a very high blood pressure and a failing heart may have low output driven partly by high afterload.", "x": "Afterload is resistance; preload is filling. Vasoconstriction raises blood pressure and afterload together, so pressure can improve while output falls."},
+{"t": "Systolic pressure", "s": "Arterial pressure during ventricular contraction.", "d": "The peak arterial pressure during ventricular systole, produced as the left ventricle ejects blood into the aorta.", "m": "Reflects stroke volume and arterial compliance. It is the top number of a blood pressure, while mean arterial pressure is the better estimate of organ perfusion pressure.", "c": "In hemorrhage, systolic pressure is often preserved by compensation and falls late; a narrowing pulse pressure may appear first.", "x": "Systolic is the peak; diastolic is the trough; mean arterial pressure is the time-weighted average, not the midpoint."},
+{"t": "Diastolic pressure", "s": "Arterial pressure during ventricular relaxation.", "d": "The lowest arterial pressure, reached during ventricular diastole as the arteries recoil and keep blood moving.", "m": "Depends largely on systemic vascular resistance and heart rate, since a shorter diastole leaves less time for run-off. The coronary arteries are perfused mainly in diastole, so a very low diastolic pressure threatens the heart muscle itself.", "c": "A falling diastolic pressure with tachycardia can widen the pulse pressure in distributive shock and narrow it in cardiogenic or hypovolemic states.", "x": "Diastolic is the trough and the coronary perfusion phase; systolic is the peak."},
+{"t": "Pulse pressure", "s": "Difference between systolic and diastolic pressure.", "d": "Systolic pressure minus diastolic pressure; normally about 30 to 40 mmHg in adults.", "m": "A narrow pulse pressure suggests a small stroke volume with vasoconstriction, as in hemorrhage or cardiogenic shock. A wide pulse pressure suggests a large stroke volume with low resistance, as in sepsis or aortic regurgitation.", "c": "120/80 mmHg gives a pulse pressure of 40 mmHg.", "x": "Pulse pressure is a difference, not a pressure reading on its own. Mean arterial pressure is not the average of systolic and diastolic."},
+{"t": "Mean arterial pressure (MAP)", "s": "Average arterial pressure driving organ perfusion.", "d": "The time-weighted average pressure in the arteries across the cardiac cycle, used as an estimate of the pressure perfusing organs.", "m": "MAP ≈ diastolic pressure + one third of (systolic − diastolic), because more of the cycle is spent in diastole. Commonly taught target in adults is at least 65 mmHg, and targets vary by condition and protocol.", "c": "120/80 mmHg gives 80 + 13.3, about 93 mmHg.", "x": "MAP is not (systolic + diastolic) ÷ 2. An acceptable MAP does not guarantee adequate perfusion of every organ."},
+{"t": "Ventilation", "s": "Movement of air into and out of the lungs.", "d": "The mechanical movement of air between the atmosphere and the alveoli, driven by pressure gradients created by the respiratory muscles.", "m": "Minute ventilation = tidal volume × respiratory rate. Diaphragm contraction lowers intrathoracic pressure and air flows in; elastic recoil and muscle relaxation drive expiration.", "c": "Assessed by rate, depth, effort, chest rise, air movement and breath sounds, not by oxygen saturation alone.", "x": "Ventilation is air movement; respiration is gas exchange; oxygenation is oxygen content. A patient can ventilate and still not oxygenate."},
+{"t": "Tidal volume", "s": "Air moved in or out with one breath.", "d": "The volume of air inspired or expired during one normal breath at rest; commonly taught as about 6 to 8 mL per kg of predicted body weight in adults.", "m": "Part of each tidal volume ventilates alveoli and part only fills the conducting airways (dead space, roughly 150 mL in adults). Only the alveolar portion takes part in gas exchange.", "c": "Small tidal volumes at a normal rate can still produce hypoventilation and carbon dioxide retention.", "x": "Tidal volume is per breath; minute ventilation is per minute; vital capacity is the largest voluntary breath."},
+{"t": "Minute ventilation", "s": "Air moved into and out of the lungs per minute.", "d": "The total volume of air moved into and out of the lungs per minute; minute ventilation = tidal volume × respiratory rate.", "m": "A fast shallow pattern can match the minute ventilation of a slower deeper one while wasting more of each breath on dead space, so gas exchange is worse.", "c": "Rate 20/min with tidal volume 300 mL gives 6,000 mL/min: a normal-looking minute ventilation from a shallow, inefficient pattern.", "x": "Minute ventilation is air moved; alveolar ventilation is air reaching alveoli; cardiac output is blood moved."},
+{"t": "Respiration", "s": "Gas exchange between lungs, blood and tissues.", "d": "The exchange of oxygen and carbon dioxide across membranes: external respiration across the alveolar-capillary membrane, and internal respiration across the capillary-cell membrane.", "m": "Simple diffusion down partial pressure gradients. Oxygen moves from alveolar air into blood; carbon dioxide moves from blood into alveoli; at the tissues the gradients reverse.", "c": "A falling oxygen level with a rising carbon dioxide level can indicate a diffusion or matching problem even when the patient is moving air.", "x": "Ventilation moves air; respiration moves gases across membranes; cellular respiration is the third meaning, ATP production inside cells."},
+{"t": "Oxygenation", "s": "Supplying oxygen to blood and tissues.", "d": "The process of getting oxygen into arterial blood and making it available to tissues, depending on inspired oxygen, alveolar ventilation, diffusion, hemoglobin concentration and cardiac output.", "m": "Oxygen delivery is roughly cardiac output × arterial oxygen content, and content depends mostly on hemoglobin and saturation (about 1.34 mL of oxygen per gram of saturated hemoglobin, plus a small dissolved fraction).", "c": "A patient can have a normal saturation and still deliver too little oxygen when hemoglobin is low or cardiac output is falling.", "x": "Oxygenation is oxygen content and saturation; ventilation is carbon dioxide removal; perfusion is delivery. Pulse oximetry measures saturation, not delivery."},
+{"t": "Hypoxia", "s": "Inadequate oxygen at the tissue level.", "d": "A state in which the oxygen available at the tissue level is insufficient for cellular metabolism, whatever the cause.", "m": "Four classic mechanisms: hypoxic (low alveolar or arterial oxygen), circulatory (poor perfusion), anemic (low or dysfunctional hemoglobin) and histotoxic (cells cannot use oxygen, as in cyanide poisoning).", "c": "Restlessness, confusion and tachycardia often appear before cyanosis does.", "x": "Hypoxia is a tissue state; hypoxemia is an arterial blood measurement. Hypoxemia is one cause of hypoxia, and hypoxia can occur with normal arterial oxygen."},
+{"t": "Hypoxemia", "s": "Low oxygen level in arterial blood.", "d": "An abnormally low partial pressure of oxygen in arterial blood (PaO2), commonly taught as below about 80 mmHg at sea level, or a correspondingly low arterial oxygen saturation.", "m": "Causes are low inspired oxygen, hypoventilation, ventilation-perfusion mismatch, shunt and diffusion impairment. Supplemental oxygen helps most causes except a true shunt.", "c": "Measured on arterial blood gas (PaO2) or estimated by pulse oximetry (SpO2); oximetry can lag and is unreliable with poor perfusion, cold, motion, nail polish or abnormal hemoglobin.", "x": "Hypoxemia is measured in blood; hypoxia is a tissue state. Not every hypoxemic patient is hypoxic, and not every hypoxic patient is hypoxemic."},
+{"t": "Hypercarbia", "s": "Elevated carbon dioxide in the blood.", "d": "An abnormally high arterial carbon dioxide level (hypercapnia), commonly taught as above about 45 mmHg, reflecting ventilation that is inadequate for the carbon dioxide being produced.", "m": "Raises hydrogen ion concentration and produces respiratory acidosis. It causes headache, flushing, drowsiness and confusion, and severe hypercarbia depresses consciousness.", "c": "Shallow breathing with drowsiness and a rising carbon dioxide in a patient with chest injury, opioid use or fatigue.", "x": "Hypercarbia is carbon dioxide high; hypoxemia is oxygen low. A patient can have either, both or neither, and oxygen therapy can correct saturation while carbon dioxide keeps climbing."},
+{"t": "Ischemia", "s": "Inadequate blood supply to tissue.", "d": "Insufficient blood flow to a tissue, producing a shortage of oxygen and nutrients and a build-up of waste, which can injure or kill cells.", "m": "Follows arterial narrowing or occlusion (thrombus, embolus, spasm, compression) or profound hypotension. Ischemic cells switch to anaerobic metabolism and produce lactate.", "c": "Pain, pallor, pulselessness, paresthesia, paralysis and cool skin beyond the problem.", "x": "Ischemia is reduced flow; hypoxia is reduced oxygen; infarction is tissue death after prolonged ischemia."},
+{"t": "Necrosis", "s": "Death of cells or tissue.", "d": "Irreversible cell death within living tissue, usually from ischemia, infection, toxins or trauma, accompanied by inflammation.", "m": "Cells lose membrane integrity and leak enzymes, and surrounding tissue becomes inflamed. Unlike apoptosis it is uncontrolled and damages neighbouring tissue.", "c": "Dead tissue may be dark, non-blanching, insensate or malodorous; gangrene is necrotic tissue with bacterial involvement.", "x": "Necrosis is uncontrolled and inflammatory; apoptosis is programmed and tidy, and usually provokes little inflammation."},
+{"t": "Hemorrhage", "s": "Bleeding or loss of blood.", "d": "Escape of blood from the vascular space, either externally or into a body cavity or tissue.", "m": "Arterial bleeding is bright red and spurting and is hard to control; venous bleeding is dark and steady; capillary bleeding oozes. Internal bleeding may show only as signs of shock. Lost volume lowers preload, then stroke volume and cardiac output.", "c": "Tachycardia, narrowing pulse pressure, delayed capillary refill and restlessness appear before hypotension as compensation fails.", "x": "Hemorrhage is loss of blood; shock is the perfusion failure it can cause. Hematemesis, hemoptysis and hematuria differ by the site of bleeding."},
+{"t": "Edema", "s": "Excess fluid accumulation in tissues.", "d": "Abnormal accumulation of fluid in the interstitial space or in body cavities, as in pulmonary edema or ascites, producing swelling.", "m": "Driven by Starling forces: raised capillary hydrostatic pressure, reduced plasma oncotic pressure (low albumin), increased capillary permeability (inflammation, sepsis, burns) or lymphatic obstruction.", "c": "Pitting edema in dependent areas; pulmonary edema shows crackles, dyspnea and pink frothy sputum.", "x": "Edema is interstitial fluid; an effusion is fluid in a cavity; anasarca is severe generalized edema."},
+{"t": "Shock", "s": "Life-threatening inadequate tissue perfusion.", "d": "A state of circulatory failure in which tissue perfusion and oxygen delivery are inadequate for cellular metabolic demand, leading to cellular dysfunction and, if uncorrected, organ failure and death.", "m": "Common pathway: inadequate cardiac output or maldistributed flow, then reduced oxygen delivery, then anaerobic metabolism and lactate, then cell membrane failure and organ dysfunction. Categories are hypovolemic, cardiogenic, distributive and obstructive.", "c": "Altered mental status, tachycardia, cool or flushed skin, delayed capillary refill, falling urine output, a narrowing then falling blood pressure. Hypotension is often a late sign.", "x": "Shock is not the same as low blood pressure and not an emotional reaction. A normal blood pressure does not exclude shock, especially in young fit adults and children."},
+{"t": "Cyanosis", "s": "Bluish discoloration associated with deoxygenated hemoglobin.", "d": "A bluish or grayish discoloration of skin and mucous membranes caused by an increased amount of deoxygenated hemoglobin in superficial blood.", "m": "Usually visible only once deoxygenated hemoglobin reaches roughly 5 g/dL in capillary blood, so severe anemia can hide cyanosis and polycythemia can reveal it early.", "c": "Central cyanosis (lips, tongue, oral mucosa) suggests systemic hypoxemia; peripheral cyanosis (fingertips, toes) can come from poor circulation or cold.", "x": "Cyanosis is an insensitive sign: its absence does not exclude hypoxia, and its presence is not a measurement."},
+{"t": "Tachycardia", "s": "Abnormally fast heart rate.", "d": "A heart rate faster than expected for age and condition; in adults commonly taught as above 100 beats per minute at rest.", "m": "Often compensatory for a falling stroke volume or oxygen delivery through sympathetic activation, but can also be a primary rhythm problem or follow fever, pain, anxiety, drugs or thyroid excess.", "c": "An early compensation in hemorrhage, dehydration or shock; a rate that persists despite treatment is a warning sign.", "x": "Tachycardia is a rate finding, not a diagnosis. Athletes may exceed 100 without distress, and a beta-blocked patient may not mount tachycardia despite serious blood loss."},
+{"t": "Bradycardia", "s": "Abnormally slow heart rate.", "d": "A heart rate slower than expected for age and condition; in adults commonly taught as below 60 beats per minute.", "m": "Can follow increased vagal tone, conduction disease such as heart block, medications (beta-blockers, calcium channel blockers, opioids), hypoxia, hypothermia or raised intracranial pressure.", "c": "Bradycardia with hypotension, altered mental status or poor perfusion is concerning; a slow rate can also be normal in a trained athlete at rest.", "x": "Bradycardia is a heart rate; bradypnea is a breathing rate. A rate that is too slow for the degree of shock (relative bradycardia) can be ominous."},
+{"t": "Tachypnea", "s": "Abnormally rapid breathing.", "d": "A respiratory rate above the expected reference for age at rest; in adults commonly taught as above 20 breaths per minute.", "m": "Often the earliest sign of hypoxia, acidosis (respiratory compensation), pain, fever, anxiety or reduced lung compliance.", "c": "A rising respiratory rate is among the most sensitive early signs of deterioration, even when saturation and blood pressure still look acceptable.", "x": "Tachypnea is rate; hyperventilation is ventilation above metabolic need, which lowers carbon dioxide; dyspnea is the sensation of difficult breathing. A tachypneic patient can still have normal carbon dioxide."},
+{"t": "Bradypnea", "s": "Abnormally slow breathing.", "d": "A respiratory rate below the expected reference for age at rest; in adults commonly taught as below 12 breaths per minute.", "m": "Suggests depressed respiratory drive or exhaustion: opioids or sedatives, head injury, stroke, severe hypoxia, hypothermia, or fatigue after prolonged respiratory effort.", "c": "Slow shallow breathing with falling saturation and rising carbon dioxide signals impending respiratory failure; support ventilation and get help.", "x": "Bradypnea is a slow rate; apnea is no breathing; hypoventilation is inadequate alveolar ventilation, which can occur at a normal rate if tidal volume is small."},
+{"t": "Apnea", "s": "Absence of breathing.", "d": "Complete absence of airflow through the nose and mouth; on assessment, no breathing detected.", "m": "Follows failure of respiratory drive (brain injury, drugs), airway obstruction, muscle paralysis or exhaustion, and quickly produces hypoxemia and hypercarbia.", "c": "Look, listen and feel for air movement; an unresponsive patient who is not breathing needs the airway opened and ventilatory support per protocol.", "x": "Apnea is no breathing; dyspnea is difficult breathing; a very slow rate is bradypnea, and reduced depth is hypopnea."},
+{"t": "Dyspnea", "s": "Difficult or uncomfortable breathing.", "d": "The subjective sensation of uncomfortable or labored breathing reported by the patient; a symptom, not a measurement.", "m": "Arises from increased work of breathing, impaired gas exchange, acidosis, or stimulation of receptors in the lungs, chest wall and vessels, and can occur with normal or abnormal vital signs.", "c": "Ask about onset, effort, ability to speak in full sentences, and associated chest pain, wheeze or orthopnea.", "x": "Dyspnea is what the patient feels; tachypnea is what you count. Either can occur without the other."},
+{"t": "Eupnea", "s": "Normal breathing.", "d": "Normal, quiet, unlabored breathing at a rate and depth appropriate for the patient's age and activity.", "m": "Reflects adequate respiratory drive, a patent airway, normal lung compliance and adequate gas exchange at rest.", "c": "Effortless breathing, normal rate, symmetrical chest rise and clear breath sounds.", "x": "Eupnea is normal; apnea is none; hyperpnea is increased depth, which can be normal during exercise."},
+{"t": "Hyperventilation", "s": "Ventilation exceeding metabolic CO2 production.", "d": "Alveolar ventilation in excess of what is needed to clear metabolic carbon dioxide, lowering arterial carbon dioxide (hypocapnia) and raising pH (respiratory alkalosis).", "m": "Carbon dioxide is removed faster than it is produced, so pH rises. Cerebral vasoconstriction and reduced ionised calcium then cause dizziness, tingling and carpopedal spasm.", "c": "Rapid deep breathing with perioral tingling and light-headedness; in trauma, consider pain, hypoxia or head injury before assuming anxiety.", "x": "Hyperventilation is too much ventilation for metabolic need; tachypnea is a fast rate. Fast shallow breathing may actually be hypoventilation."},
+{"t": "Hypoventilation", "s": "Insufficient ventilation, often causing CO2 retention.", "d": "Alveolar ventilation inadequate to clear metabolically produced carbon dioxide, raising arterial carbon dioxide (hypercarbia) and lowering pH (respiratory acidosis).", "m": "Occurs with a slow rate, a small tidal volume or both. Oxygen falls as well, but supplemental oxygen can hide the falling saturation while carbon dioxide keeps rising.", "c": "Shallow breathing, drowsiness, headache and confusion with a rising carbon dioxide; look for opioids, sedatives and chest wall injury.", "x": "Hypoventilation causes both hypercarbia and hypoxemia, but its defining feature is inadequate carbon dioxide clearance, not low oxygen alone."},
+{"t": "Syncope", "s": "Temporary loss of consciousness associated with reduced cerebral perfusion.", "d": "A transient, self-limited loss of consciousness caused by a brief fall in cerebral blood flow, with complete and usually rapid spontaneous recovery.", "m": "Common causes are reflex (vasovagal), orthostatic (volume loss, dehydration, standing quickly) and cardiac (arrhythmia, structural disease). Cerebral perfusion depends on systemic pressure, so a brief drop is enough.", "c": "Light-headedness, visual graying, nausea and sweating, then brief unresponsiveness and fast recovery, with risk of injury from the fall.", "x": "Syncope is not a seizure, which usually leaves postictal confusion, and not cardiac arrest, which does not recover without intervention."},
+{"t": "Paresthesia", "s": "Abnormal sensation, such as tingling.", "d": "An abnormal, usually painless sensation such as tingling, prickling, pins and needles or numbness, arising without an external stimulus.", "m": "Follows nerve compression, injury or ischemia, or metabolic and electrolyte disturbance such as low calcium or hyperventilation, reflecting altered sensory nerve signalling.", "c": "New paresthesia in an injured limb suggests nerve involvement or impaired perfusion and needs reassessment; after a tight splint or cast it can signal compression.", "x": "Paresthesia is sensation; paralysis is movement. Paresthesia is not anesthesia, which is loss of sensation."},
+{"t": "Ataxia", "s": "Impaired coordination of movement.", "d": "Loss of coordination of voluntary movement, producing unsteady, clumsy motion, often from cerebellar or sensory (proprioceptive) dysfunction.", "m": "The cerebellum corrects movement error using sensory feedback; loss of proprioception in the legs produces sensory ataxia that worsens when the eyes are closed.", "c": "Wide-based staggering gait, difficulty with heel-to-shin or finger-to-nose testing; in trauma, think head injury or intoxication.", "x": "Ataxia is coordination; weakness is strength; aphasia is language. A weak patient can look uncoordinated without having ataxia."},
+{"t": "Aphasia", "s": "Impaired language production or comprehension.", "d": "An acquired disturbance of language, affecting understanding, production or both, caused by brain injury usually in the dominant hemisphere, with other intellectual function relatively preserved.", "m": "Broca aphasia is expressive and non-fluent; Wernicke aphasia is receptive, fluent but meaningless; global aphasia affects both. Common causes are stroke and traumatic brain injury.", "c": "Sudden aphasia with facial droop or limb weakness is a stroke warning; record the time last known well.", "x": "Aphasia is language; dysarthria is slurred speech from motor weakness; confusion is a disorder of attention and awareness."},
+{"t": "Hematemesis", "s": "Vomiting blood.", "d": "Vomiting of blood, which may be bright red or dark and grainy (coffee-ground) from partial digestion, indicating bleeding from the upper gastrointestinal tract.", "m": "Bleeding arises proximal to the ligament of Treitz (esophagus, stomach, duodenum); the coffee-ground appearance reflects acid conversion of hemoglobin.", "c": "Assess for hypovolemia and shock; hematemesis often accompanies melena.", "x": "Hematemesis is vomited blood; hemoptysis is coughed blood, often frothy; melena is black stool."},
+{"t": "Melena", "s": "Black, tarry stool associated with digested blood.", "d": "Black, tarry, foul-smelling stool caused by blood digested during passage through the gastrointestinal tract, usually from an upper gastrointestinal source.", "m": "Typically needs a substantial volume of blood and several hours of transit for the dark color to appear. Iron and bismuth can mimic it.", "c": "Ask about black stools, weakness and signs of anemia or hypovolemia; melena can persist for days after bleeding stops.", "x": "Melena suggests an upper source with digested blood; hematochezia is bright red blood per rectum, often from a lower source or rapid transit."},
+{"t": "Diaphoresis", "s": "Excessive sweating.", "d": "Profuse sweating beyond what the environment and activity explain, often cold and clammy, driven by sympathetic nervous system activation.", "m": "Sympathetic cholinergic stimulation of sweat glands; commonly accompanies shock, hypoglycemia, myocardial ischemia, fever resolution and pain.", "c": "Cold, clammy, pale skin with sweating in a patient with chest pain or suspected shock is a red flag, not mere nervousness.", "x": "Diaphoresis is acute excessive sweating as a sign; hyperhidrosis is a chronic sweating disorder."},
+{"t": "Anaphylaxis", "s": "Severe systemic allergic reaction.", "d": "A severe, rapid, systemic hypersensitivity reaction, usually immunoglobulin E mediated, involving multiple organ systems and threatening the airway, breathing or circulation.", "m": "Mast cells release histamine and other mediators, causing vasodilation and capillary leak (distributive shock), bronchoconstriction, laryngeal edema and gastrointestinal effects.", "c": "Sudden urticaria, facial or throat swelling, wheeze and hypotension after an exposure such as food, a sting or a drug; skin findings can be absent in severe cases.", "x": "Anaphylaxis is systemic, multi-system and life-threatening; a local allergic reaction stays at one site; septic shock causes similar vasodilation from infection."},
+{"t": "Sepsis", "s": "Life-threatening organ dysfunction caused by a dysregulated response to infection.", "d": "A life-threatening syndrome in which the body's response to infection injures its own tissues and organs, producing organ dysfunction. Septic shock is sepsis with circulatory and metabolic abnormalities and high mortality.", "m": "Infection triggers widespread inflammation, then vasodilation, capillary leak, microthrombi and impaired oxygen use, producing distributive shock and a rising lactate. Screening commonly uses vital signs, mental status and a shock index.", "c": "Fever or hypothermia, tachycardia, tachypnea, altered mental status, low urine output, mottling and a rising lactate.", "x": "Sepsis is not any infection, and infection can exist without sepsis. Septic shock is sepsis plus persistent hypoperfusion. SIRS criteria alone do not define sepsis."},
+{"t": "Oliguria", "s": "Abnormally low urine output.", "d": "Urine output below the expected minimum, commonly taught in adults as less than about 0.5 mL per kg per hour, roughly under 400 to 500 mL per day.", "m": "Causes group as prerenal (poor perfusion, dehydration), renal (kidney injury) and postrenal (obstruction). In shock the kidneys are among the first organs to show reduced perfusion.", "c": "Track measured output; falling output with tachycardia and poor skin signs suggests hypoperfusion.", "x": "Oliguria is reduced output; anuria is essentially none; retention is urine made but not voided, with a distended bladder."},
+{"t": "Anuria", "s": "Essentially absent urine production.", "d": "Failure to produce urine, commonly defined as little or no output, for example under about 100 mL in 24 hours or effectively none.", "m": "Suggests severe kidney injury, complete obstruction or profound circulatory failure, and must be separated from retention, where urine is produced but cannot leave the bladder.", "c": "An empty collection system with a distended bladder suggests obstruction or retention; an empty bladder in shock suggests failure of production.", "x": "Anuria is no production; retention is no voiding. Always check for a blocked catheter before concluding anuria."},
+{"t": "Hematuria", "s": "Blood in urine.", "d": "Presence of red blood cells in urine, either visible to the eye (gross) or detectable only on testing (microscopic).", "m": "Blood can come from anywhere along the urinary tract (kidneys, ureters, bladder, urethra) and follows trauma, stones, infection or anticoagulation.", "c": "Tea- or cola-colored urine suggests a renal source; bright red urine or clots suggest a lower tract source; after trauma, consider kidney or bladder injury.", "x": "Hematuria shows red cells; hemoglobinuria shows free hemoglobin with few red cells; rhabdomyolysis releases muscle pigment and also darkens urine."},
+{"t": "Sprain", "s": "Injury to a ligament.", "d": "Stretching or tearing of a ligament, the connective tissue joining bone to bone at a joint, usually from a sudden twist or force beyond the joint's normal range.", "m": "Graded I (stretch, joint stable), II (partial tear, some laxity) and III (complete tear, unstable joint). Pain, swelling and bruising follow, and stability testing separates the grades.", "c": "Ankle inversion injury with swelling and point tenderness over the lateral ligaments.", "x": "A sprain is ligament; a strain is muscle or tendon. Both swell, so mechanism and location differentiate them."},
+{"t": "Strain", "s": "Injury to a muscle or tendon.", "d": "Stretching or tearing of a muscle or its tendon, often at the muscle-tendon junction, from overexertion or sudden contraction.", "m": "Also graded I to III. Disruption weakens force transmission, and pain is reproduced by active contraction against resistance.", "c": "Sudden calf or hamstring pain during sprinting, with pain on resisted contraction.", "x": "A strain is muscle or tendon; a sprain is ligament. A complete tendon rupture may show a palpable gap and loss of active movement."},
+{"t": "Fracture", "s": "Break in a bone.", "d": "A break or disruption in the continuity of bone, which may be complete or incomplete, open (through skin) or closed, and displaced or not displaced.", "m": "Force exceeds bone strength. Bone bleeds when broken, so major fractures such as femur or pelvis can cause significant internal hemorrhage and hypovolemic shock.", "c": "Deformity, point tenderness, swelling, crepitus, and distal neurovascular checks for pulse, color, sensation and movement.", "x": "A fracture is bone; a dislocation is a joint; a sprain is a ligament. Not every fracture shows on a single view, and not every deformity is a fracture."},
+{"t": "Dislocation", "s": "Complete displacement of a bone from its normal joint position.", "d": "Complete loss of contact between the articulating surfaces of a joint, so the bone no longer sits in its normal position.", "m": "Alignment is lost, ligaments and capsule are stretched or torn, and nearby nerves and vessels can be compressed. Repeated dislocations increase instability.", "c": "Obvious deformity, severe pain, a locked joint and distal neurovascular deficits; check and document before and after reduction.", "x": "Dislocation is complete; subluxation is partial; a fracture-dislocation is both at once."},
+{"t": "Subluxation", "s": "Partial displacement of a joint.", "d": "Partial or incomplete loss of contact between joint surfaces, leaving the joint malaligned but not completely dislocated.", "m": "Involves ligament and capsular injury with some contact remaining; it can reduce spontaneously and still leave instability.", "c": "A joint that looks or feels not quite right, with pain and a sense of giving way, sometimes without dramatic deformity.", "x": "Subluxation is partial; dislocation is complete. Subtle subluxation is easy to miss, so compare with the other side."},
+{"t": "Ligament", "s": "Connects bone to bone.", "d": "A band of strong fibrous connective tissue that connects bone to bone across a joint and limits or guides joint movement.", "m": "Made mainly of collagen, it resists tension rather than compression and has a relatively poor blood supply, which slows healing.", "c": "Injury produces joint pain, swelling and instability rather than focal muscle weakness.", "x": "Ligament joins bone to bone and gives stability; tendon joins muscle to bone and transmits force; fascia wraps and connects soft tissues."},
+{"t": "Tendon", "s": "Connects muscle to bone.", "d": "A strong band of fibrous tissue that attaches muscle to bone and transmits the force of muscle contraction to produce movement.", "m": "Collagen fibers run continuous with muscle and periosteum, and some tendons are enclosed in sheaths. Repetitive load causes tendinopathy; complete rupture loses active movement in that muscle's action.", "c": "Pain reproduced by active contraction against resistance, with weakness of that specific movement.", "x": "Tendon is muscle to bone; ligament is bone to bone. Tendon injury affects active movement, ligament injury affects joint stability."},
+{"t": "Diffusion", "s": "Movement of particles down a concentration gradient.", "d": "The net passive movement of molecules or ions from a region of higher concentration or partial pressure to one of lower concentration, without energy input.", "m": "Rate rises with a steeper gradient, a larger surface area, a shorter diffusion distance and higher temperature. In the lung it depends on the thickness and area of the alveolar-capillary membrane.", "c": "Pulmonary edema thickens the membrane and slows diffusion; emphysema destroys surface area and does the same.", "x": "Diffusion is passive and down-gradient; osmosis is water across a membrane; active transport uses energy and can move against a gradient."},
+{"t": "Aerobic metabolism", "s": "Energy production using oxygen.", "d": "Oxygen-dependent production of ATP from glucose, fatty acids or amino acids, occurring mainly in mitochondria and yielding carbon dioxide and water.", "m": "Far more efficient than anaerobic glycolysis, roughly 30 to 32 ATP per glucose molecule against about 2, so it sustains organs with high demand such as brain and heart.", "c": "Adequate perfusion and oxygenation keep cells aerobic; when oxygen falls short, lactate accumulates.", "x": "Aerobic is with oxygen, efficient and without lactate build-up; anaerobic is without enough oxygen, inefficient and lactate producing."},
+{"t": "Anaerobic metabolism", "s": "Energy production without sufficient oxygen availability.", "d": "ATP production without oxygen, mainly through glycolysis converting glucose to pyruvate and then to lactate when oxygen is insufficient for mitochondrial oxidation.", "m": "Yields only about 2 ATP per glucose and generates lactate and hydrogen ions that lower pH. It is sustainable only briefly and signals inadequate oxygen delivery.", "c": "Rising lactate with low or even normal blood pressure after blood loss, sepsis or cardiac failure points to inadequate perfusion.", "x": "Anaerobic metabolism is a marker of a delivery problem rather than a normal steady state; lactate indicates hypoperfusion, not simply muscle activity."},
+{"t": "Vasoconstriction", "s": "Narrowing of blood vessels.", "d": "Reduction in the diameter of blood vessels, chiefly arterioles, from contraction of smooth muscle in the vessel wall.", "m": "Raises resistance and pressure upstream while reducing flow downstream. Sympathetic alpha-adrenergic stimulation and angiotensin II cause it and shift blood toward brain and heart at the expense of skin, gut and kidneys.", "c": "Cool, pale, mottled skin, delayed capillary refill and a narrowing pulse pressure during compensation for blood loss.", "x": "Vasoconstriction narrows, vasodilation widens. Constriction can raise blood pressure while worsening tissue perfusion."},
+{"t": "Vasodilation", "s": "Widening of blood vessels.", "d": "Increase in the diameter of blood vessels, chiefly arterioles, from relaxation of vascular smooth muscle.", "m": "Lowers systemic vascular resistance and blood pressure. Nitric oxide, histamine, inflammatory mediators and some drugs cause it; widespread vasodilation with capillary leak produces distributive shock.", "c": "Warm, flushed, dry skin with a wide pulse pressure and low blood pressure, the warm shock picture of early sepsis or anaphylaxis.", "x": "Vasodilation can be protective in one region, as in heat loss, or harmful when systemic. Warm skin does not exclude shock."},
+{"t": "Inflammation", "s": "Protective response to injury or infection.", "d": "A protective, non-specific response to tissue injury, infection or irritation, marked by vasodilation, increased capillary permeability and migration of white blood cells.", "m": "Classic signs are redness, heat, swelling, pain and loss of function, mediated by histamine, prostaglandins and cytokines.", "c": "Local redness and warmth after a wound; in sepsis the same process becomes systemic, with widespread vasodilation and capillary leak.", "x": "Inflammation is a response; infection is the presence of pathogens. Inflammation can occur without infection, and infection can cause little inflammation."},
+{"t": "Epidermis", "s": "Outermost layer of skin.", "d": "The outer, avascular, keratinized epithelial layer of the skin that forms the body's primary barrier.", "m": "Keratinocytes migrate outward and keratinise. Because it has no blood vessels, it is nourished by diffusion from the dermis below.", "c": "Superficial abrasions and partial-thickness burns involving the epidermis are painful and moist.", "x": "Epidermis is the avascular outer layer; dermis is the vascular connective tissue layer beneath it."},
+{"t": "Dermis", "s": "Layer beneath the epidermis.", "d": "The skin layer beneath the epidermis, containing blood vessels, nerves, sensory receptors, glands, hair follicles and connective tissue.", "m": "Provides structural support and nutrition to the epidermis; its blood supply explains bleeding from deeper wounds and its nerves explain sensation.", "c": "A wound that bleeds and is sensate has reached at least the dermis; full-thickness burns destroy it and are painless.", "x": "Dermis is vascular and sensate; epidermis is avascular and insensitive; subcutaneous tissue holds fat and larger vessels."},
+{"t": "Hemostasis", "s": "The process that stops bleeding.", "d": "The coordinated process that stops blood loss from an injured vessel while keeping blood fluid elsewhere, in stages: vascular spasm, platelet plug formation, then coagulation with clot stabilization and later breakdown.", "m": "The vessel constricts, platelets adhere and aggregate, and the coagulation cascade converts fibrinogen to fibrin to stabilise the plug.", "c": "Prolonged bleeding from a small wound, or oozing from several sites, raises concern for a clotting problem.", "x": "Hemostasis is normal stopping of bleeding; a hemostatic dressing is a product; thrombosis is a pathological clot inside an intact vessel."},
+{"t": "Coagulopathy", "s": "Disorder of blood clotting.", "d": "Any condition in which the blood's ability to clot is impaired, or abnormally increased, producing excessive bleeding or clotting.", "m": "Causes include dilution after massive fluid resuscitation, hypothermia, acidosis, liver disease, vitamin K deficiency and anticoagulants. Hypothermia, acidosis and coagulopathy form the trauma lethal triad that worsens bleeding.", "c": "Continued bleeding despite pressure in a cold, acidotic patient suggests coagulopathy; keep the patient warm and follow protocol.", "x": "Coagulopathy is clotting dysfunction; thrombocytopenia is low platelets; hemorrhage is the bleeding itself."},
+{"t": "Proximal", "s": "Closer to the point of attachment or trunk.", "d": "Situated nearer the trunk, or nearer the point where a limb attaches to the body, or nearer the origin of a structure.", "m": "Part of anatomical position terminology and paired with distal, describing limb locations relative to the body, so the elbow is proximal to the wrist.", "c": "A proximal femur fracture is near the hip; a proximal humerus fracture is near the shoulder.", "x": "Proximal is toward the trunk or origin; distal is away. In hollow organs and vessels, proximal means nearer the origin of flow, which can differ from limb use."},
+{"t": "Distal", "s": "Farther from the point of attachment or trunk.", "d": "Situated farther from the trunk, or from the point of attachment or origin of a structure.", "m": "Paired with proximal, and also describes flow direction in vessels and gut, where distal means downstream.", "c": "Distal pulses and distal neurovascular status are checked beyond an injury, such as a radial pulse with a forearm injury.", "x": "Distal is away from the trunk or origin; proximal is toward it. Distal to a wound means farther along the limb from the body."},
+{"t": "Anterior", "s": "Toward the front.", "d": "Toward the front of the body (ventral); in the anatomical position the face and palms face anteriorly.", "m": "Used with posterior to describe relative position along the front-back axis; in the brain, anterior means toward the front of the head, and orientation can vary by structure.", "c": "An anterior chest wound is on the front; an anterior nosebleed comes from the front of the nasal cavity.", "x": "Anterior is front; posterior is back; superior and inferior are up and down."},
+{"t": "Posterior", "s": "Toward the back.", "d": "Toward the back of the body (dorsal).", "m": "Paired with anterior, describing position along the front-back axis.", "c": "The posterior tibial pulse is felt behind the medial ankle; a posterior wound is on the back.", "x": "Posterior is back. Dorsal can mean the back of the hand or foot rather than the back of the body, so context matters."},
+{"t": "Medial", "s": "Toward the midline.", "d": "Closer to the midline, or median plane, of the body.", "m": "Paired with lateral, describing which side of a limb or structure something lies on.", "c": "The medial malleolus is the inner ankle bone; a medial collateral ligament injury is on the inner side of the knee.", "x": "Medial is toward the midline; lateral is away from it; proximal and distal run along the limb instead."},
+{"t": "Lateral", "s": "Away from the midline.", "d": "Farther from the midline of the body; toward the side.", "m": "Paired with medial.", "c": "The lateral malleolus is the outer ankle bone; a blow to the outside of the knee stresses the medial structures.", "x": "Lateral is the side, medial is the middle. In imaging, a lateral view is a side view, a different sense of the word."},
+{"t": "Acidosis", "s": "Condition in which blood pH is below normal.", "d": "A pathophysiologic state in which arterial pH falls below the normal range of about 7.35, from increased acid or loss of bicarbonate.", "m": "Respiratory acidosis comes from carbon dioxide retention in hypoventilation; metabolic acidosis comes from acid gain (lactate, ketones, toxins) or bicarbonate loss, and the lungs compensate by increasing ventilation.", "c": "Deep, rapid breathing with altered mental status can signal metabolic acidosis; lactate rises with poor perfusion.", "x": "Acidosis is the process or state; acidemia is the blood pH actually being low. The terms are closely related but not identical."},
+{"t": "Alkalosis", "s": "Condition in which blood pH is above normal.", "d": "A state in which arterial pH rises above the normal range of about 7.45, from loss of acid or gain of bicarbonate.", "m": "Respiratory alkalosis follows hyperventilation and low carbon dioxide; metabolic alkalosis follows vomiting (acid loss) or diuretics. Compensation narrows the pH change without fully correcting it.", "c": "Hyperventilation with tingling and dizziness suggests respiratory alkalosis; prolonged vomiting suggests metabolic alkalosis.", "x": "Alkalosis is the process; alkalemia is the pH being high. A compensated patient can have near-normal pH with abnormal carbon dioxide and bicarbonate."}
+];
+
+function termText(o) {
+  return [o.t, o.s, o.d, o.m, o.c, o.x].join(" ").toLowerCase();
+}
+
+function autoOpen(o) {
+  if (!search) return false;
+  let q = search.toLowerCase();
+  return !o.s.toLowerCase().includes(q) && termText(o).includes(q);
+}
+
+function termCard(o, open) {
+  return `<div class="term ${open ? "open" : ""}">
+    <b class="term-name">${o.t}</b>
+    <p class="term-short">${o.s}</p>
+    <button class="more-btn" data-more="${o.t}" aria-expanded="${open ? "true" : "false"}">${open ? "Hide precise" : "Show precise"}</button>
+    <div class="term-detail">
+      <p><span class="lab">Precisely:</span> ${o.d}</p>
+      ${o.m ? `<p><span class="lab">Mechanism / numbers:</span> ${o.m}</p>` : ""}
+      ${o.c ? `<p><span class="lab">Clinical clue:</span> ${o.c}</p>` : ""}
+      ${o.x ? `<p><span class="lab">Don't confuse with:</span> ${o.x}</p>` : ""}
+    </div>
+  </div>`;
+}
+
+function renderTerms(list) {
+  return list.map(o => termCard(o, openTerms.has(o.t) || autoOpen(o))).join("");
+}
+
+const questions = [["What is the primary function of the cardiovascular system?", ["Transport blood, gases, nutrients and waste", "Produce digestive enzymes", "Exchange air with the environment", "Control voluntary movement"], 0, "The cardiovascular system circulates blood to deliver oxygen and nutrients and carry away waste products."], ["Which heart chamber pumps deoxygenated blood toward the lungs?", ["Left atrium", "Right ventricle", "Left ventricle", "Right atrium"], 1, "The right ventricle ejects blood into the pulmonary arteries toward the lungs."], ["Which heart chamber pumps oxygenated blood into systemic circulation?", ["Right atrium", "Right ventricle", "Left ventricle", "Left atrium"], 2, "The left ventricle pumps oxygenated blood through the aorta to the body."], ["What is the usual direction of blood flow through the heart?", ["Ventricles, atria, veins, arteries", "Atria, ventricles, arteries", "Arteries, atria, veins, ventricles", "Capillaries, ventricles, atria"], 1, "Blood flows from the atria into the ventricles; the ventricles then pump blood into the pulmonary artery or aorta."], ["What is cardiac output?", ["Blood ejected by one ventricle per minute", "Blood ejected by one ventricle per beat", "Pressure inside the arteries", "The percentage of blood carrying oxygen"], 0, "Cardiac output is the volume pumped by one ventricle each minute; it equals heart rate multiplied by stroke volume."], ["A patient has a heart rate of 80/min and a stroke volume of 60 mL. What is cardiac output?", ["3.6 L/min", "4.0 L/min", "4.8 L/min", "6.0 L/min"], 2, "80 × 60 = 4,800 mL/min, or 4.8 L/min."], ["What does perfusion describe?", ["Movement of air into the lungs", "Delivery of blood to tissues", "Movement of food through the intestine", "Electrical conduction in nerves"], 1, "Perfusion is the passage and delivery of blood through tissues and organs."], ["Which blood component carries most oxygen?", ["Platelets", "Plasma proteins", "Red blood cells", "White blood cells"], 2, "Hemoglobin inside red blood cells binds and transports most oxygen in the blood."], ["What is the main role of platelets?", ["Initiate blood clot formation", "Transport most oxygen", "Produce antibodies", "Regulate blood glucose"], 0, "Platelets adhere and aggregate at injured vessels and support hemostasis."], ["Which vessels normally carry blood away from the heart?", ["Veins", "Arteries", "Venules", "Lymphatic vessels"], 1, "Arteries carry blood away from the heart; veins return blood toward it."], ["Where does gas exchange occur in the lungs?", ["Trachea", "Main bronchi", "Alveoli", "Larynx"], 2, "Alveoli provide thin-walled surfaces where oxygen and carbon dioxide diffuse between air and pulmonary capillary blood."], ["What is ventilation?", ["Movement of air into and out of the lungs", "Exchange of gases between blood and tissues", "Delivery of blood to cells", "Binding of oxygen to hemoglobin"], 0, "Ventilation is the mechanical movement of air into and out of the lungs."], ["What is the primary muscle of quiet inspiration?", ["Rectus abdominis", "Diaphragm", "Trapezius", "Pectoralis major"], 1, "The diaphragm contracts and moves downward, increasing thoracic volume and drawing air into the lungs."], ["What is hypoxia?", ["Low oxygen in arterial blood only", "Inadequate oxygen at the tissue level", "Excess carbon dioxide in the stomach", "Low blood glucose"], 1, "Hypoxia means inadequate oxygen availability at the tissue level. Hypoxemia specifically refers to low arterial blood oxygen."], ["What is hypoventilation likely to cause?", ["Reduced carbon dioxide in blood", "Increased carbon dioxide retention", "Increased oxygen delivery in all cases", "Immediate increase in blood pH"], 1, "Inadequate ventilation can reduce carbon dioxide removal, causing carbon dioxide retention and potentially respiratory acidosis."], ["Which structure helps prevent food from entering the lower airway during swallowing?", ["Epiglottis", "Alveolus", "Diaphragm", "Pleura"], 0, "The epiglottis helps protect the airway by covering the laryngeal inlet during swallowing."], ["Which part of the nervous system includes the brain and spinal cord?", ["Peripheral nervous system", "Autonomic nervous system", "Central nervous system", "Somatic motor system"], 2, "The central nervous system consists of the brain and spinal cord."], ["What does GCS assess?", ["Blood glucose", "Level of consciousness using eye, verbal and motor responses", "Lung capacity", "Kidney filtration"], 1, "The Glasgow Coma Scale scores eye opening, verbal response and motor response to assess level of consciousness."], ["What is syncope?", ["A prolonged seizure", "Temporary loss of consciousness from transient cerebral hypoperfusion", "Loss of language ability", "Involuntary muscle coordination"], 1, "Syncope is a transient loss of consciousness commonly associated with temporary reduced blood flow to the brain."], ["What does the term paresthesia mean?", ["Abnormal sensation such as tingling", "Loss of muscle strength", "Difficulty swallowing", "Inability to speak"], 0, "Paresthesia describes abnormal sensations such as tingling, pins and needles, or numbness."], ["Which hormone lowers blood glucose?", ["Glucagon", "Insulin", "Cortisol", "Adrenaline"], 1, "Insulin promotes glucose uptake and storage, lowering blood glucose."], ["Which hormone generally raises blood glucose when it is low?", ["Insulin", "Glucagon", "Melatonin", "Aldosterone"], 1, "Glucagon signals the liver to release glucose and helps raise blood glucose."], ["What is hypoglycemia?", ["High blood glucose", "Low blood glucose", "Low blood oxygen", "High blood pressure"], 1, "Hypoglycemia means blood glucose is below the expected range; symptoms can include sweating, confusion and altered behavior."], ["What is the functional filtering unit of the kidney?", ["Alveolus", "Neuron", "Nephron", "Osteon"], 2, "The nephron filters blood and participates in regulating water, electrolytes and waste excretion."], ["Which organs produce urine?", ["Liver", "Kidneys", "Spleen", "Pancreas"], 1, "The kidneys filter blood and produce urine, which passes through the ureters to the bladder."], ["What does hematuria mean?", ["Blood in urine", "Blood in vomit", "Black tarry stool", "Excessive sweating"], 0, "Hematuria is the presence of blood in urine."], ["What does melena describe?", ["Bright red blood in urine", "Black, tarry stool associated with digested blood", "Vomiting undigested food", "Clear fluid from a wound"], 1, "Melena is black, tarry stool that can indicate bleeding in the upper gastrointestinal tract."], ["What is the primary function of the liver?", ["Pump blood through the lungs", "Metabolize substances, process nutrients and produce bile", "Filter air entering the lungs", "Produce urine"], 1, "The liver has major roles in metabolism, detoxification, nutrient processing, bile production and synthesis of important proteins."], ["What is peristalsis?", ["Rhythmic muscular contractions moving contents through the digestive tract", "Filtering of blood in the kidneys", "Gas exchange in the alveoli", "Electrical conduction through the heart"], 0, "Peristalsis is coordinated smooth-muscle contraction that propels contents through the gastrointestinal tract."], ["What does hematemesis mean?", ["Blood in urine", "Vomiting blood", "Blood in sputum", "Black stool"], 1, "Hematemesis means vomiting blood and may indicate gastrointestinal bleeding."], ["Which structure connects bone to bone?", ["Tendon", "Ligament", "Fascia", "Cartilage"], 1, "Ligaments connect bones to other bones and help stabilize joints."], ["Which structure connects muscle to bone?", ["Ligament", "Tendon", "Meniscus", "Bursa"], 1, "Tendons attach muscle to bone and transmit the force of muscle contraction."], ["A sprain is an injury to which structure?", ["Ligament", "Muscle belly only", "Tendon only", "Bone marrow"], 0, "A sprain is a ligament injury, commonly caused by stretching or tearing around a joint."], ["A strain most directly involves which structures?", ["Ligaments only", "Muscles or tendons", "Articular cartilage only", "Peripheral nerves only"], 1, "A strain is an injury to a muscle or tendon."], ["What is a fracture?", ["Displacement of a joint without bone injury", "Break in the continuity of a bone", "Tear in a ligament", "Inflammation of a tendon"], 1, "A fracture is a break or disruption in the continuity of bone."], ["What is the correct meaning of proximal?", ["Farther from the point of attachment", "Closer to the point of attachment or trunk", "Toward the back", "Toward the midline"], 1, "Proximal describes a position closer to the trunk or point of attachment; distal means farther away."], ["What does the anatomical term anterior mean?", ["Toward the back", "Toward the front", "Toward the feet", "Away from the midline"], 1, "Anterior means toward the front of the body; posterior means toward the back."], ["What is the body's largest organ?", ["Liver", "Skin", "Lung", "Small intestine"], 1, "The skin is the body's largest organ and provides a protective barrier, helps regulate temperature and supports sensation."], ["Which skin layer contains many blood vessels, nerves and connective tissue?", ["Epidermis", "Dermis", "Stratum corneum only", "Nail plate"], 1, "The dermis lies beneath the epidermis and contains blood vessels, sensory structures, glands and connective tissue."], ["What is the main role of the immune system?", ["Produce movement", "Defend against pathogens and abnormal cells", "Transport oxygen", "Regulate joint motion"], 1, "The immune system identifies and responds to infectious agents and other threats."], ["What is inflammation?", ["A normal protective response to tissue injury or infection", "A type of bone fracture", "The absence of immune activity", "A reduction in body temperature only"], 0, "Inflammation is a protective response involving vascular and cellular changes in response to injury or infection."], ["Sepsis is best described as:", ["Any localized infection", "Life-threatening organ dysfunction caused by a dysregulated response to infection", "A mild allergic reaction", "A condition caused only by blood loss"], 1, "Sepsis involves life-threatening organ dysfunction from a dysregulated host response to infection."], ["What is the primary concern in anaphylaxis?", ["Isolated muscle strain", "Potential airway, breathing and circulatory compromise from a severe systemic allergic reaction", "Simple dehydration", "A localized bruise"], 1, "Anaphylaxis can rapidly cause airway swelling, bronchospasm and circulatory compromise; it is a life-threatening emergency."], ["What is shock in basic pathophysiological terms?", ["A brief emotional reaction", "Inadequate tissue perfusion causing insufficient cellular oxygen delivery", "Any elevated heart rate", "A localized skin infection"], 1, "Shock is a state of circulatory failure in which tissue perfusion and oxygen delivery are inadequate for cellular needs."], ["Hemorrhage causing loss of circulating blood volume most directly leads to which shock category?", ["Cardiogenic", "Hypovolemic", "Obstructive", "Neurogenic"], 1, "Hemorrhage reduces circulating volume, making the resulting shock hypovolemic."], ["Cardiogenic shock occurs when:", ["The heart's pumping function is inadequate", "Blood volume is lost from an external wound", "Blood vessels dilate due to a systemic response", "An obstruction blocks venous return"], 0, "Cardiogenic shock results from pump failure: the heart cannot generate adequate cardiac output."], ["Distributive shock is primarily associated with:", ["Loss of vascular tone and abnormal distribution of blood flow", "A mechanical obstruction to cardiac filling", "Failure of the heart muscle to pump", "A fracture without blood loss"], 0, "Distributive shock involves pathologic vasodilation and maldistribution of blood flow; examples include septic and anaphylactic shock."], ["Obstructive shock results from:", ["Inadequate red blood cell production", "A physical obstruction to circulation or cardiac filling", "Excess insulin", "Loss of skin integrity"], 1, "Obstructive shock occurs when a mechanical problem impedes blood flow or cardiac filling."], ["Which can be an early compensatory response to falling circulating volume?", ["Tachycardia", "Markedly increased urine output", "Bradycardia in every patient", "Improved peripheral perfusion"], 0, "The sympathetic response commonly increases heart rate to help maintain cardiac output when circulating volume falls."], ["Why can hypotension be a late sign of shock?", ["The body can compensate and maintain blood pressure for a time", "Blood pressure is unrelated to circulation", "The kidneys immediately stop producing blood", "Arteries do not respond to blood loss"], 0, "Compensatory mechanisms such as vasoconstriction and increased heart rate can preserve blood pressure until shock progresses."], ["What does cyanosis refer to?", ["Yellow discoloration of the skin", "Bluish discoloration associated with increased deoxygenated hemoglobin", "Redness from inflammation", "Pale skin from pigment loss"], 1, "Cyanosis is a bluish discoloration that can be associated with increased deoxygenated hemoglobin; it is not a sensitive early indicator of hypoxia."], ["What is the usual adult resting heart-rate reference range used in basic study materials?", ["40–60 beats/min", "60–100 beats/min", "100–140 beats/min", "140–180 beats/min"], 1, "A commonly taught adult resting reference range is 60–100 beats per minute; interpretation depends on context and patient condition."], ["What is a commonly taught normal adult resting respiratory-rate range?", ["4–8 breaths/min", "8–10 breaths/min", "12–20 breaths/min", "24–36 breaths/min"], 2, "A commonly taught adult resting respiratory-rate range is 12–20 breaths per minute."], ["What is systolic blood pressure?", ["Arterial pressure during ventricular contraction", "Arterial pressure during ventricular relaxation", "Pressure inside the pleural space", "Pressure in the veins near the heart"], 0, "Systolic pressure is the arterial pressure during ventricular contraction."], ["What is diastolic blood pressure?", ["Pressure during ventricular contraction", "Arterial pressure during ventricular relaxation", "Pressure generated only by the lungs", "The difference between pulse and respiratory rate"], 1, "Diastolic pressure is the arterial pressure during ventricular relaxation."], ["A blood pressure is 120/80 mmHg. What is the pulse pressure?", ["20 mmHg", "40 mmHg", "80 mmHg", "200 mmHg"], 1, "Pulse pressure is systolic minus diastolic pressure: 120 − 80 = 40 mmHg."], ["Using MAP ≈ DBP + ⅓(SBP − DBP), what is the estimated MAP for 120/80 mmHg?", ["80 mmHg", "93 mmHg", "100 mmHg", "120 mmHg"], 1, "MAP ≈ 80 + ⅓(40) = 93.3 mmHg, approximately 93 mmHg."], ["What is the normal arterial blood pH range commonly taught in basic physiology?", ["6.85–7.00", "7.00–7.20", "7.35–7.45", "7.60–7.80"], 2, "Normal arterial blood pH is approximately 7.35–7.45."], ["What does tachypnea mean?", ["Abnormally slow breathing", "Abnormally rapid breathing", "Absence of breathing", "Difficult or uncomfortable breathing"], 1, "Tachy- means fast and -pnea refers to breathing; tachypnea is abnormally rapid breathing."], ["What does apnea mean?", ["Rapid breathing", "Absence of breathing", "Difficult breathing", "Normal breathing"], 1, "Apnea is the absence of breathing."], ["What does the prefix brady- mean in medical terminology?", ["Fast", "Slow", "Above or excessive", "Below or deficient"], 1, "The prefix brady- means slow, as in bradycardia (slow heart rate) and bradypnea (slow breathing)."], ["What does the suffix -itis generally indicate?", ["Surgical removal", "Inflammation", "Study of", "Abnormal enlargement"], 1, "The suffix -itis means inflammation, as in bronchitis or appendicitis."]];
+
+const cards = [
+["Anatomy","Study of body structures."],
+["Physiology","Study of body functions."],
+["Perfusion","Delivery of blood to tissues."],
+["Ventilation","Movement of air into and out of lungs."],
+["Hypoxia","Inadequate oxygen at tissue level."],
+["Ischemia","Inadequate blood supply to tissue."],
+["Homeostasis","Maintenance of stable internal conditions."],
+["Stroke volume","Amount of blood ejected by a ventricle per beat."],
+["Cardiac output","Blood pumped by one ventricle per minute."],
+["Tachycardia","Abnormally fast heart rate."],
+["Hypovolemic shock","Shock caused by insufficient circulating volume."],
+["Ligament","Connects bone to bone."],
+["Tendon","Connects muscle to bone."],
+["Apnea","Absence of breathing."],
+["Nephron","Functional filtering unit of the kidney."]
+];
+
+let page = "home";
+let search = "";
+let qi = 0;
+let answers = {};
+let ci = 0;
+let flipped = false;
+let termMode = "simple";
+const openTerms = new Set();
+
+const content = document.getElementById("content");
+const nav = document.getElementById("navigation");
+
+function panel(title, html) {
+  return `<section class="panel"><b>${title}</b>${html}</section>`;
+}
+
+function home() {
+  return `
+  <h2>Your Study Dashboard</h2>
+  <div class="grid">
+    ${[
+      ["systems","🫀","Body Systems","Learn the 11 systems and their functions."],
+      ["terms","📖","Terminology","Review essential medical definitions."],
+      ["vitals","📊","Vital Signs","Study adult vital signs and formulas."],
+      ["shock","🚑","Shock & Trauma","Understand perfusion failure and trauma physiology."],
+      ["cards","🗂️","Flashcards","Practice recall with study cards."],
+      ["quiz","✍️","Exam Practice","Test your knowledge with 62 questions."]
+    ].map(x=>`
+      <button class="tile" data-go="${x[0]}" aria-label="${x[2]}">
+        <h2 aria-hidden="true">${x[1]}</h2>
+        <b>${x[2]}</b>
+        <p class="muted">${x[3]}</p>
+      </button>`).join("")}
+  </div>
+  ${panel("THE FOUR KEY PROCESSES",`
+    <div class="grid">
+      <div class="tile"><b>Ventilation</b><p>Air movement</p></div>
+      <div class="tile"><b>Respiration</b><p>Gas exchange</p></div>
+      <div class="tile"><b>Oxygenation</b><p>Oxygen availability</p></div>
+      <div class="tile"><b>Perfusion</b><p>Blood delivery</p></div>
+    </div>`)}
+  ${panel("STUDY METHOD",`
+    <ol>
+      <li>Learn normal anatomy.</li>
+      <li>Memorize medical terminology.</li>
+      <li>Understand pathophysiology.</li>
+      <li>Apply physiology to patient scenarios.</li>
+      <li>Practice repeatedly.</li>
+    </ol>`)}
+  `;
+}
+
+function systemPage() {
+  return `<h2>The 11 Body Systems</h2>`+
+  systems.map(s=>`
+    <details class="panel">
+      <summary><b>${s[0]}</b></summary>
+      <p><b>Structures:</b> ${s[1]}</p>
+      <p><b>Function:</b> ${s[2]}</p>
+      <p><b>Key terms:</b> ${s[3]}</p>
+      <p><b>Clinical relevance:</b> ${s[4]}</p>
+    </details>`).join("");
+}
+
+function termPage() {
+  let filtered = terms.filter(o=>termText(o).includes(search.toLowerCase()));
+  return `<h2>Medical Terminology</h2>
+    <p class="muted">${terms.length} terms. Simple gives the one-line answer; Precise adds the mechanism or numbers, the clinical clue and the term it is most often confused with. Try Simple first, answer it yourself, then reveal the precise version to check.</p>
+    <div class="mode-row">
+      <button class="mode-btn ${termMode==="simple" ? "primary" : ""}" data-mode="simple">Simple</button>
+      <button class="mode-btn ${termMode==="precise" ? "primary" : ""}" data-mode="precise">Precise</button>
+      <span class="muted">In Simple view, use "Show precise" on a single term to reveal it without seeing every answer.</span>
+    </div>
+    ${panel("WORD BUILDING: PREFIXES AND SUFFIXES",`
+      <div class="grid">
+        ${[
+          ["brady-","slow","bradycardia, bradypnea"],
+          ["tachy-","fast","tachycardia, tachypnea"],
+          ["hypo-","below / deficient","hypoxia, hypovolemia"],
+          ["hyper-","above / excessive","hypertension, hypercarbia"],
+          ["-pnea","breathing","apnea, dyspnea, eupnea"],
+          ["-emia","condition of the blood","hypoxemia, hyperglycemia"],
+          ["-uria","condition of the urine","hematuria, oliguria"],
+          ["-itis","inflammation","bronchitis, appendicitis"],
+          ["-algia","pain","arthralgia, neuralgia"],
+          ["-ectomy","surgical removal","appendectomy"],
+          ["-megaly","enlargement","cardiomegaly"],
+          ["-penia","deficiency","thrombocytopenia"]
+        ].map(x=>`<div class="tile plain"><b>${x[0]}</b><p>${x[1]}</p><p class="muted">${x[2]}</p></div>`).join("")}
+      </div>
+      <p class="muted">Reading a term by its parts often gives you the meaning before you recall the whole definition.</p>
+    `)}
+    <input id="termSearch" placeholder="Search terms, mechanisms or examples..." value="${search}">
+    <div id="termResults" class="${termMode==="precise" ? "mode-precise" : ""}">${renderTerms(filtered)}</div>`;
+}
+
+function vitals() {
+  return `<h2>Vital Signs & Formulas</h2>`+
+  panel("ADULT VITAL SIGNS",`
+  <div class="grid">
+    ${[
+      ["Heart rate","60–100 bpm"],
+      ["Respiratory rate","12–20/min"],
+      ["Blood pressure","Typical reference below 120/80 mmHg"],
+      ["Temperature","36.5–37.5°C"],
+      ["SpO2","Usually 95–100% at sea level"],
+      ["Capillary refill","Usually ≤2 seconds"]
+    ].map(x=>`<div class="tile"><b>${x[0]}</b><p>${x[1]}</p></div>`).join("")}
+  </div>
+  <p class="muted">Values vary with patient condition, age and circumstances.</p>
+  `)+
+  panel("CARDIAC OUTPUT",`
+    <h2>CO = HR × SV</h2>
+    <label>Heart rate<input type="number" id="hr" value="70"></label>
+    <label>Stroke volume (mL)<input type="number" id="sv" value="70"></label>
+    <h3 id="co">4.90 L/min</h3>
+  `)+
+  panel("BLOOD PRESSURE",`
+    <p><b>Systolic:</b> Pressure during ventricular contraction.</p>
+    <p><b>Diastolic:</b> Pressure during ventricular relaxation.</p>
+    <p><b>MAP:</b> Mean arterial pressure.</p>
+    <h3>MAP ≈ DBP + ⅓(SBP − DBP)</h3>
+    <p><b>Pulse pressure:</b> SBP − DBP.</p>
+  `)+
+  panel("ACID–BASE BALANCE",`
+    <p>Normal arterial pH: <b>7.35–7.45</b></p>
+    <p>Acidosis: pH below 7.35.</p>
+    <p>Alkalosis: pH above 7.45.</p>
+    <p>CO2 retention tends to lower pH.</p>
+  `);
+}
+
+function shock() {
+  return `<h2>Shock & Trauma Physiology</h2>`+
+  panel("THE PHYSIOLOGICAL CHAIN",`
+    <ol>
+      <li>Reduced circulating volume or cardiac output.</li>
+      <li>Decreased tissue perfusion.</li>
+      <li>Insufficient oxygen delivery.</li>
+      <li>Cellular dysfunction.</li>
+      <li>Organ dysfunction.</li>
+    </ol>
+  `)+
+  [
+    ["Hypovolemic","Loss of circulating blood or fluid volume.","Hemorrhage."],
+    ["Cardiogenic","Heart cannot pump effectively.","Myocardial dysfunction."],
+    ["Distributive","Abnormal vascular tone and blood distribution.","Sepsis or anaphylaxis."],
+    ["Obstructive","Physical obstruction impairs circulation.","Cardiac tamponade."]
+  ].map(x=>panel(x[0]+" Shock",`
+    <p>${x[1]}</p><p><b>Example:</b> ${x[2]}</p>
+  `)).join("")+
+  panel("COMPENSATED VS DECOMPENSATED",`
+    <p><b>Compensated:</b> The body maintains perfusion using compensatory mechanisms.</p>
+    <p><b>Decompensated:</b> Compensation fails and organ perfusion deteriorates.</p>
+    <p><b>Exam point:</b> Hypotension can be a late sign of shock.</p>
+  `)+
+  panel("ELECTROLYTES",`
+    <p><b>Sodium:</b> Fluid balance and nerve function.</p>
+    <p><b>Potassium:</b> Electrical activity of muscles and heart.</p>
+    <p><b>Calcium:</b> Muscle contraction and bone structure.</p>
+  `);
+}
+
+function quizPage() {
+  let q = questions[qi];
+  let selected = answers[qi];
+  let isAnswered = selected !== undefined;
+  let isCorrect = isAnswered && selected === String(q[2]);
+  let score = questions.filter((x,i)=>answers[i]===String(x[2])).length;
+  let answeredCount = Object.keys(answers).length;
+  let progress = answeredCount / examItems.length * 100;
+  let allDone = answeredCount === examItems.length;
+
+  return `<h2>Practice Examination</h2>
+    <p class="muted">A broad foundational review. Choose an answer to see the result and explanation immediately.</p>
+    <div class="exam-meta">
+      <b>Question ${qi+1} of ${examItems.length}</b>
+      <b>Score: ${score} / ${answeredCount} answered</b>
+    </div>
+    <div class="progress"><div style="width:${progress}%"></div></div>
+    ${panel(q[0], q[1].map((a,i)=>`
+      <button class="option
+        ${isAnswered && i===Number(selected) ? (isCorrect ? "correct" : "wrong") : ""}
+        ${isAnswered && i===q[2] ? "correct" : ""}"
+        data-answer="${i}" ${isAnswered?"disabled":""}>
+        ${"ABCD"[i]}. ${a}
+        ${isAnswered && i===q[2] ? " ✓" : ""}
+        ${isAnswered && i===Number(selected) && !isCorrect ? " ✕" : ""}
+      </button>`).join("") +
+      (isAnswered ? `
+        <div class="feedback ${isCorrect?"good":"bad"}">
+          <b>${isCorrect ? "Correct — well done." : "Not quite. The correct answer is " + "ABCD"[q[2]] + "."}</b>
+          <p>${q[3]}</p>
+          ${!isCorrect ? `<p><b>Correct answer:</b> ${q[1][q[2]]}</p>` : ""}
+        </div>` : `<p class="muted">Select one answer. Your choice will be checked immediately.</p>`)
+    )}
+    <div class="exam-actions">
+      <button id="prev" ${qi===0?"disabled":""}>Previous</button>
+      <button class="primary" id="next" ${!isAnswered?"disabled":""}>${qi===examItems.length-1 ? "View results" : "Next question"}</button>
+      <button id="reset">Restart exam</button>
+    </div>
+    ${allDone ? panel("EXAM COMPLETE",`
+      <h2>${score} / ${examItems.length}</h2>
+      <p>${Math.round(score/examItems.length*100)}% correct</p>
+      <p>${score/examItems.length>=0.8 ? "Strong work. Review any missed questions and keep practicing." : "Review the explanations for missed questions, then try again to strengthen recall."}</p>
+    `) : ""}
+    <p class="muted">Practice only. Not an official Army exam. Use current course materials and applicable protocols for clinical decisions.</p>`;
+}
+function cardPage() {
+  let c=cards[ci];
+  return `<h2>Flashcards</h2>
+    <p>Card ${ci+1} of ${cards.length}</p>
+    <button class="panel" style="width:100%;min-height:180px" id="flip">
+      <h3>${flipped?c[1]:c[0]}</h3>
+      <p class="muted">Click to flip</p>
+    </button>
+    <button id="cardPrev">Previous</button>
+    <button class="primary" id="cardNext">Next</button>
+    <button id="shuffle">Random Card</button>`;
+}
+
+function render() {
+  nav.querySelectorAll("button").forEach(b=>
+    b.classList.toggle("active",b.dataset.page===page)
+  );
+
+  const pages={
+    home:home,
+    systems:systemPage,
+    terms:termPage,
+    vitals:vitals,
+    shock:shock,
+    quiz:quizPage,
+    cards:cardPage,
+    mech:mechanismsPage,
+    connect:connectionsPage,
+    diagrams:diagramsPage,
+    sims:simulationsPage
+  };
+
+  content.innerHTML=pages[page]();
+
+  if(page==="terms") {
+    document.getElementById("termSearch").oninput=e=>{
+      search=e.target.value;
+      let filtered=terms.filter(o=>termText(o).includes(search.toLowerCase()));
+      document.getElementById("termResults").innerHTML=renderTerms(filtered);
+    };
+
+    let results=document.getElementById("termResults");
+    results.onclick=e=>{
+      let btn=e.target.closest("[data-more]");
+      if(!btn) return;
+      let name=btn.dataset.more;
+      let card=btn.closest(".term");
+      if(openTerms.has(name)) {
+        openTerms.delete(name);
+        card.classList.remove("open");
+        btn.textContent="Show precise";
+        btn.setAttribute("aria-expanded","false");
+      } else {
+        openTerms.add(name);
+        card.classList.add("open");
+        btn.textContent="Hide precise";
+        btn.setAttribute("aria-expanded","true");
+      }
+    };
+
+    document.querySelectorAll("[data-mode]").forEach(b=>{
+      b.onclick=()=>{
+        termMode=b.dataset.mode;
+        document.querySelectorAll("[data-mode]").forEach(x=>
+          x.classList.toggle("primary", x===b)
+        );
+        results.classList.toggle("mode-precise", termMode==="precise");
+      };
+    });
+  }
+
+  if(page==="vitals") {
+    function calculate() {
+      let h=Number(document.getElementById("hr").value);
+      let s=Number(document.getElementById("sv").value);
+      document.getElementById("co").textContent=
+        (h*s/1000).toFixed(2)+" L/min";
+    }
+    document.getElementById("hr").oninput=calculate;
+    document.getElementById("sv").oninput=calculate;
+  }
+
+  if(page==="quiz") {
+    document.querySelectorAll("[data-answer]").forEach(b=>{
+      b.onclick=()=>{
+        if(answers[qi]===undefined){
+          answers[qi]=b.dataset.answer;
+          render();
+        }
+      };
+    });
+    document.getElementById("prev").onclick=()=>{
+      qi=Math.max(0,qi-1);render();
+    };
+    document.getElementById("next").onclick=()=>{
+      if(answers[qi]===undefined) return;
+      if(qi < examItems.length-1) qi++;
+      render();
+    };
+    document.getElementById("reset").onclick=()=>{
+      qi=0;answers={};render();
+    };
+  }
+
+  if(page==="cards") {
+    document.getElementById("flip").onclick=()=>{
+      flipped=!flipped;render();
+    };
+    document.getElementById("cardPrev").onclick=()=>{
+      ci=(ci+cards.length-1)%cards.length;
+      flipped=false;render();
+    };
+    document.getElementById("cardNext").onclick=()=>{
+      ci=(ci+1)%cards.length;
+      flipped=false;render();
+    };
+    document.getElementById("shuffle").onclick=()=>{
+      ci=Math.floor(Math.random()*cards.length);
+      flipped=false;render();
+    };
+  }
+}
+
+nav.addEventListener("click",e=>{
+  let b=e.target.closest("[data-page]");
+  if(b){page=b.dataset.page;render();}
+});
+
+content.addEventListener("click",e=>{
+  let b=e.target.closest("[data-go]");
+  if(b){page=b.dataset.go;render();}
+});
+
+
+/* ================= mechanism, map, diagram and simulation data ================= */
+const MECHS = [{"name": "Baroreceptor reflex: rising pressure slows the heart", "intro": "The example to start with: blood pressure goes up, heart rate goes down. This is a negative feedback loop, not a coincidence.", "steps": [{"s": "Arterial pressure rises", "d": "More pressure stretches the walls of the carotid sinus and the aortic arch."}, {"s": "Baroreceptors fire more often", "d": "These stretch-sensitive nerve endings increase their firing rate toward the medulla."}, {"s": "Medulla shifts autonomic output", "d": "Cardioinhibitory traffic rises and sympathetic outflow falls."}, {"s": "SA node is paced more slowly", "d": "More vagal acetylcholine slows the SA node's firing rate, so heart rate falls."}, {"s": "Arterioles and veins relax", "d": "Less sympathetic tone dilates arterioles (systemic vascular resistance falls) and veins (venous return falls)."}, {"s": "Cardiac output and resistance fall", "d": "Cardiac output = heart rate x stroke volume, and mean arterial pressure tracks output times resistance. Both fall."}, {"s": "Pressure returns toward the set point", "d": "The fall in pressure removes the original stimulus, which is what closes a negative feedback loop."}], "note": "Run it backwards and you get the hemorrhage picture: falling pressure means less baroreceptor firing, so heart rate and vasoconstriction rise."}, {"name": "Blood loss: compensation, then decompensation", "intro": "Why hypotension is a late sign. Each step buys time, and each step has a cost.", "steps": [{"s": "Blood volume falls", "d": "Lost circulating volume reduces venous return to the right side of the heart."}, {"s": "Preload falls", "d": "Less blood fills the ventricle at end-diastole, so the ventricle is stretched less."}, {"s": "Stroke volume falls", "d": "Frank-Starling relationship: less preload means less volume ejected per beat."}, {"s": "Cardiac output falls", "d": "Output = heart rate x stroke volume, so a falling stroke volume pulls output down."}, {"s": "Baroreceptors detect less stretch", "d": "Baroreceptor firing falls, so the medulla raises sympathetic outflow."}, {"s": "Rate, contractility and vasoconstriction rise", "d": "Heart rate and systemic vascular resistance rise. Skin, gut and kidney flow are sacrificed to protect brain and heart."}, {"s": "Blood pressure can still look acceptable", "d": "A normal reading here does not mean good perfusion: pulse pressure narrows, capillary refill slows, urine output falls."}, {"s": "Aerobic metabolism fails", "d": "Cells switch to anaerobic metabolism, lactate accumulates and acidosis develops."}, {"s": "Decompensation", "d": "Compensation is outpaced: hypotension, altered mental status and falling urine output appear."}], "note": "A young, fit patient can hold pressure through steps five to seven for a long time. Treat the trend and the perfusion signs, not one reading."}, {"name": "RAAS: low renal perfusion raises pressure", "intro": "A slower, hormonal loop that protects pressure at the cost of fluid retention.", "steps": [{"s": "Renal perfusion falls", "d": "The kidney senses reduced stretch and reduced sodium delivery."}, {"s": "Juxtaglomerular cells release renin", "d": "Renin is an enzyme released into the blood."}, {"s": "Angiotensinogen becomes angiotensin I", "d": "Renin cleaves angiotensinogen from the liver into angiotensin I."}, {"s": "ACE makes angiotensin II", "d": "Angiotensin-converting enzyme, mostly in the lungs, converts angiotensin I to angiotensin II."}, {"s": "Vasoconstriction and aldosterone", "d": "Angiotensin II constricts arterioles and stimulates the adrenal cortex to release aldosterone."}, {"s": "Kidney reabsorbs sodium and water", "d": "Aldosterone increases sodium reabsorption, and water follows."}, {"s": "Volume and pressure rise", "d": "Higher volume and higher resistance restore perfusion pressure and reduce renin release."}], "note": "Helpful after hemorrhage, harmful when sustained: the same loop drives congestion in heart failure."}, {"name": "CO2 control of breathing", "intro": "Ventilation is controlled mainly by carbon dioxide and pH, not by oxygen.", "steps": [{"s": "CO2 rises or pH falls", "d": "Hypoventilation, exercise or a metabolic acidosis changes blood chemistry."}, {"s": "Central chemoreceptors detect it", "d": "Receptors in the medulla respond mainly to the pH change produced by carbon dioxide."}, {"s": "Respiratory centre increases drive", "d": "Rate and depth of breathing both rise."}, {"s": "Alveolar ventilation rises", "d": "More fresh air reaches alveoli each minute."}, {"s": "CO2 is blown off", "d": "Arterial carbon dioxide falls toward normal."}, {"s": "pH returns toward normal", "d": "The stimulus fades, so ventilation falls back toward baseline."}], "note": "Oxygen is a weaker drive in most patients. In chronic CO2 retention the drive can depend more on oxygen, so oxygen titration follows protocol."}, {"name": "Anaphylaxis: one trigger, three failures", "intro": "A single allergic trigger produces airway, breathing and circulatory problems at the same time.", "steps": [{"s": "Allergen enters", "d": "Food, a sting or a drug reaches the circulation."}, {"s": "IgE cross-links on mast cells", "d": "Antigen binding triggers mast cell and basophil degranulation."}, {"s": "Mediators are released", "d": "Histamine, leukotrienes and tryptase enter the tissue and blood."}, {"s": "Vasodilation and capillary leak", "d": "Widespread vasodilation lowers resistance and leak moves plasma into tissue, producing distributive shock."}, {"s": "Bronchoconstriction and airway swelling", "d": "Smooth muscle constricts and laryngeal edema narrows the upper airway."}, {"s": "Airway, breathing and circulation fail together", "d": "This is why anaphylaxis is treated as a single emergency rather than three separate problems."}], "note": "Skin findings can be absent in severe reactions. Absence of hives does not exclude anaphylaxis."}, {"name": "High glucose: insulin negative feedback", "intro": "One variable, two hormones pulling in opposite directions.", "steps": [{"s": "Blood glucose rises", "d": "Glucose enters the blood after a meal or from liver release."}, {"s": "Beta cells release insulin", "d": "Pancreatic beta cells sense the rise and secrete insulin."}, {"s": "Cells take up and store glucose", "d": "Muscle and fat increase uptake, and the liver stores glycogen."}, {"s": "Blood glucose falls", "d": "Glucose leaves the blood faster than it enters."}, {"s": "Insulin secretion falls", "d": "Less stimulation of beta cells as glucose normalises."}, {"s": "Glucagon becomes the main signal", "d": "If glucose drops below range, alpha cells release glucagon to raise it again."}], "note": "Insulin and glucagon act on the same variable in opposite directions. Both are negative feedback."}];
+const MAP_NODES = [{"id": "hr", "label": "Heart rate", "x": 190, "y": 70, "d": "Beats per minute. Raises cardiac output when stroke volume cannot rise."}, {"id": "sv", "label": "Stroke volume", "x": 190, "y": 175, "d": "Blood ejected per beat. Set by preload, afterload and contractility."}, {"id": "pre", "label": "Preload", "x": 70, "y": 130, "d": "Ventricular filling and stretch before contraction. Falls with blood or fluid loss."}, {"id": "aft", "label": "Afterload", "x": 70, "y": 225, "d": "Resistance the ventricle must overcome to eject. Rises with vasoconstriction."}, {"id": "con", "label": "Contractility", "x": 70, "y": 320, "d": "Intrinsic strength of the pump, independent of filling and load."}, {"id": "co", "label": "Cardiac output", "x": 360, "y": 120, "d": "Volume ejected per minute: heart rate x stroke volume."}, {"id": "svr", "label": "Vascular resistance", "x": 530, "y": 225, "d": "Tone of the arterioles. Raises pressure and afterload."}, {"id": "map", "label": "Mean arterial pressure", "x": 530, "y": 70, "d": "Average arterial pressure; roughly cardiac output x resistance."}, {"id": "perf", "label": "Tissue perfusion", "x": 360, "y": 300, "d": "Blood flow through capillaries, where oxygen actually reaches cells."}, {"id": "do2", "label": "Oxygen delivery", "x": 650, "y": 330, "d": "Oxygen reaching tissue per minute: flow x arterial oxygen content."}, {"id": "hgb", "label": "Hemoglobin", "x": 650, "y": 400, "d": "Carries most arterial oxygen. Low hemoglobin lowers content even at normal saturation."}, {"id": "lact", "label": "Lactate", "x": 190, "y": 370, "d": "Rises when cells rely on anaerobic metabolism, a marker of inadequate delivery."}];
+const MAP_LINKS = [{"a": "pre", "b": "sv", "rel": "fills and stretches"}, {"a": "aft", "b": "sv", "rel": "resists ejection"}, {"a": "con", "b": "sv", "rel": "strengthens contraction"}, {"a": "sv", "b": "co", "rel": "volume per beat"}, {"a": "hr", "b": "co", "rel": "beats per minute"}, {"a": "co", "b": "map", "rel": "flow component"}, {"a": "svr", "b": "map", "rel": "resistance component"}, {"a": "map", "b": "perf", "rel": "driving pressure"}, {"a": "co", "b": "do2", "rel": "flow component"}, {"a": "hgb", "b": "do2", "rel": "carrying capacity"}, {"a": "perf", "b": "lact", "rel": "if too low, lactate rises"}];
+const COND = [{"id": "sa", "label": "SA node", "x": 180, "y": 85, "d": "The pacemaker. Fires 60 to 100 times a minute at rest and sets the rhythm. Sympathetic tone speeds it, vagal tone slows it."}, {"id": "av", "label": "AV node", "x": 320, "y": 155, "d": "The only normal electrical route from atria to ventricles. It delays the impulse about a tenth of a second so the atria can finish filling the ventricles."}, {"id": "his", "label": "Bundle of His", "x": 320, "y": 220, "d": "Carries the impulse from the AV node into the ventricular septum."}, {"id": "lbb", "label": "Left bundle branch", "x": 215, "y": 275, "d": "Sends the impulse down the left side of the septum toward the left ventricle."}, {"id": "rbb", "label": "Right bundle branch", "x": 425, "y": 275, "d": "Sends the impulse down the right side toward the right ventricle."}, {"id": "purkinje", "label": "Purkinje fibers", "x": 320, "y": 330, "d": "Spread the impulse through ventricular muscle so both ventricles contract together. This is the step that produces the pulse."}];
+const COND_ORDER = ["sa", "av", "his", "lbb", "rbb", "purkinje"];
+const HORMONES = [{"id": "insulin", "name": "High glucose: insulin", "boxes": [{"l": "Blood glucose rises", "d": "After a meal or from liver release."}, {"l": "Beta cells in pancreas", "d": "Sense the rise and release insulin."}, {"l": "Insulin in blood", "d": "Travels to muscle, fat and liver."}, {"l": "Cells take up glucose", "d": "Uptake rises and the liver stores glycogen."}, {"l": "Blood glucose falls", "d": "Glucose leaves the blood faster than it enters."}, {"l": "Insulin release falls", "d": "Less stimulus, less secretion: negative feedback."}]}, {"id": "glucagon", "name": "Low glucose: glucagon", "boxes": [{"l": "Blood glucose falls", "d": "Fasting, delayed food or too much insulin."}, {"l": "Alpha cells in pancreas", "d": "Sense the fall and release glucagon."}, {"l": "Glucagon in blood", "d": "Travels mainly to the liver."}, {"l": "Liver breaks down glycogen", "d": "Glycogen becomes glucose released into blood."}, {"l": "Blood glucose rises", "d": "Glucose returns toward range."}, {"l": "Glucagon release falls", "d": "The stimulus is removed."}]}, {"id": "adh", "name": "Water balance: ADH", "boxes": [{"l": "Plasma osmolality rises", "d": "Water loss without replacement concentrates the blood."}, {"l": "Hypothalamic osmoreceptors", "d": "Detect the concentration change."}, {"l": "Posterior pituitary releases ADH", "d": "ADH enters the circulation."}, {"l": "Collecting ducts reabsorb water", "d": "Kidney tubules become more water permeable."}, {"l": "Urine concentrated, osmolality falls", "d": "Water is retained rather than lost."}, {"l": "ADH release falls", "d": "Dilution removes the stimulus."}]}, {"id": "aldo", "name": "Volume: aldosterone", "boxes": [{"l": "Renal perfusion falls", "d": "Low pressure or low sodium delivery to the kidney."}, {"l": "Juxtaglomerular cells release renin", "d": "Renin starts the cascade."}, {"l": "Angiotensin II forms", "d": "Through angiotensin I and ACE."}, {"l": "Adrenal cortex releases aldosterone", "d": "Aldosterone acts on the distal nephron."}, {"l": "Kidney reabsorbs sodium and water", "d": "Sodium retention pulls water with it."}, {"l": "Volume and pressure rise; renin falls", "d": "Restored perfusion removes the stimulus."}]}];
+const EXTRA = [{"type": "tf", "q": "A patient can have a normal blood pressure and still be in shock.", "options": ["True", "False"], "correct": 0, "explain": "Compensation through tachycardia and vasoconstriction can hold pressure while tissue perfusion is already inadequate. Hypotension is a late finding, especially in young, fit patients.", "why": ["Correct. A normal reading does not exclude shock; look at mental status, skin signs, capillary refill, urine output and the trend.", "Incorrect. Pressure can be maintained by compensation even while cells are shifting to anaerobic metabolism."]}, {"type": "tf", "q": "Hypoxemia and hypoxia mean the same thing.", "options": ["True", "False"], "correct": 1, "explain": "Hypoxemia is a low oxygen level in arterial blood, a measurement. Hypoxia is inadequate oxygen at the tissue level, a state that can occur with normal arterial oxygen when perfusion or hemoglobin is inadequate.", "why": ["Incorrect. Hypoxemia is measured in blood; hypoxia describes the tissue. One can exist without the other.", "Correct. They are different: blood measurement versus tissue state."]}, {"type": "tf", "q": "Cyanosis is a sensitive early sign of hypoxia.", "options": ["True", "False"], "correct": 1, "explain": "Cyanosis usually appears only when deoxygenated hemoglobin reaches roughly 5 g/dL in capillary blood. Severe anemia can hide it, so its absence proves little.", "why": ["Incorrect. Cyanosis is insensitive and late; absence does not exclude hypoxia.", "Correct. It is an insensitive sign, not an early warning test."]}, {"type": "tf", "q": "After blood loss in an adult, a narrowing pulse pressure can appear before hypotension does.", "options": ["True", "False"], "correct": 0, "explain": "Reduced stroke volume with vasoconstriction narrows the gap between systolic and diastolic pressure while compensatory tachycardia and vasoconstriction keep systolic pressure up.", "why": ["Correct. Pulse pressure narrows as stroke volume falls and resistance rises, often before systolic pressure drops.", "Incorrect. The narrowing often precedes any fall in systolic pressure."]}, {"type": "tf", "q": "Hyperventilation always raises arterial oxygen saturation.", "options": ["True", "False"], "correct": 1, "explain": "Hyperventilation lowers carbon dioxide and raises pH. It raises alveolar oxygen somewhat, but saturation may already be maximal and a true shunt is not corrected, so it is not a reliable way to raise oxygen.", "why": ["Incorrect. Saturation may not change, and shunt or diffusion problems are not fixed by blowing off CO2.", "Correct. The reliable effect is lower CO2 and higher pH, not guaranteed oxygen gain."]}, {"type": "tf", "q": "Perfusion depends only on blood pressure.", "options": ["True", "False"], "correct": 1, "explain": "Perfusion needs cardiac output, vascular tone to distribute it, and a working capillary bed. Pressure is only one part, and regional flow can fall while pressure looks acceptable.", "why": ["Incorrect. Flow through tissue depends on output, resistance and the microcirculation, not pressure alone.", "Correct. Pressure is a component, not the whole story."]}, {"type": "tf", "q": "Glucagon raises blood glucose mainly by promoting glycogen breakdown in the liver.", "options": ["True", "False"], "correct": 0, "explain": "Glucagon signals the liver to break down glycogen and release glucose, and it supports gluconeogenesis. It is the main counter-regulatory hormone to insulin.", "why": ["Correct. Hepatic glycogen breakdown releases glucose into the blood.", "Incorrect. Glucagon raises glucose; insulin lowers it."]}, {"type": "tf", "q": "A patient breathing rapidly must be hyperventilating.", "options": ["True", "False"], "correct": 1, "explain": "Rate and ventilation are different. Rapid shallow breathing can move little air and cause carbon dioxide retention, which is hypoventilation despite a fast rate.", "why": ["Incorrect. Fast and shallow can still be hypoventilation with rising CO2.", "Correct. Hyperventilation means ventilation above metabolic need, not simply a fast rate."]}, {"type": "mech", "q": "Arterial pressure rises sharply. Which sequence correctly describes the baroreceptor response?", "options": ["Baroreceptors fire less, sympathetic output rises, heart rate rises", "Baroreceptors fire more, vagal tone rises and sympathetic tone falls, heart rate falls", "Baroreceptors fire more, sympathetic output rises, heart rate rises", "Chemoreceptors detect oxygen and slow the heart"], "correct": 1, "explain": "Stretch from higher pressure increases baroreceptor firing. The medulla responds with more vagal and less sympathetic outflow, so heart rate and vascular tone fall and pressure comes down.", "why": ["This is the response to falling pressure, not rising pressure.", "Correct. More stretch, more firing, more vagal tone, slower heart.", "Baroreceptor firing does not raise sympathetic outflow when pressure is high.", "Chemoreceptors respond mainly to CO2 and pH, not to pressure."]}, {"type": "mech", "q": "After acute blood loss, which change occurs first?", "options": ["Arterial pH falls", "Venous return and preload fall", "Systemic vascular resistance falls", "Heart rate falls"], "correct": 1, "explain": "Lost volume reduces venous return immediately, so preload and stroke volume fall. Lactate and pH changes come later, resistance rises rather than falls, and heart rate rises.", "why": ["Acidosis is a later consequence of anaerobic metabolism.", "Correct. Less returning blood means less filling and less stretch.", "Resistance rises through sympathetic vasoconstriction.", "Heart rate rises as compensation, not falls."]}, {"type": "mech", "q": "Which step converts angiotensin I to angiotensin II?", "options": ["Renin", "Angiotensin-converting enzyme (ACE)", "Aldosterone", "ADH"], "correct": 1, "explain": "Renin starts the cascade by producing angiotensin I. ACE, mostly in the lungs, converts angiotensin I to angiotensin II, which constricts vessels and triggers aldosterone.", "why": ["Renin acts one step earlier, on angiotensinogen.", "Correct. ACE performs the conversion.", "Aldosterone acts downstream on the kidney.", "ADH is a separate water-retaining hormone."]}, {"type": "mech", "q": "A ventricle ejects less blood per beat while heart rate is unchanged. What happens to cardiac output?", "options": ["It falls", "It rises", "It stays the same", "It rises then falls"], "correct": 0, "explain": "Cardiac output is heart rate multiplied by stroke volume. With rate unchanged, a smaller stroke volume means a smaller output.", "why": ["Correct. Output falls in direct proportion to the fall in stroke volume.", "Output cannot rise when stroke volume falls and rate is unchanged.", "Only if heart rate rose enough to offset the fall.", "No mechanism produces a rise here."]}, {"type": "mech", "q": "Which sequence is the common pathway of shock?", "options": ["Reduced perfusion, cellular hypoxia, anaerobic metabolism, lactate rise, organ dysfunction", "Lactate rise, increased perfusion, higher oxygen, organ recovery", "Increased perfusion, aerobic metabolism, alkalosis, organ failure", "Vasodilation, increased preload, increased output, recovery"], "correct": 0, "explain": "Whatever the category, shock ends in the same chain: delivery falls, cells become hypoxic, anaerobic metabolism produces lactate, and organs begin to fail.", "why": ["Correct. This is the final common path for every shock category.", "Lactate rises because perfusion is low, not the other way round.", "Low perfusion drives anaerobic metabolism, not aerobic metabolism.", "Vasodilation reduces afterload but does not raise preload or output in shock."]}, {"type": "mech", "q": "A patient hyperventilates for two minutes. Which arterial blood change fits?", "options": ["Lower CO2 and higher pH", "Higher CO2 and lower pH", "Lower CO2 and lower pH", "No change in either"], "correct": 0, "explain": "Blowing off carbon dioxide removes acid, so CO2 falls and pH rises: respiratory alkalosis. Tingling and dizziness follow from cerebral vasoconstriction and falling ionised calcium.", "why": ["Correct. CO2 down, pH up.", "This is hypoventilation, the opposite pattern.", "CO2 and pH move in opposite directions in respiratory disorders.", "Ventilation changes CO2 within minutes, so values do change."]}, {"type": "mech", "q": "Which blood gas pattern fits hypoventilation?", "options": ["Higher CO2, lower PaO2, lower pH", "Lower CO2, higher PaO2, higher pH", "Higher CO2, higher PaO2, higher pH", "Lower CO2, lower pH, normal PaO2"], "correct": 0, "explain": "Inadequate alveolar ventilation retains carbon dioxide and lowers alveolar oxygen, so PaO2 falls too. Retained CO2 lowers pH: respiratory acidosis.", "why": ["Correct. Retention of CO2 with low oxygen and acidosis.", "This pattern fits hyperventilation.", "Higher CO2 does not raise PaO2 or pH.", "Low CO2 with low pH is not the hypoventilation pattern."]}, {"type": "mech", "q": "Early septic shock often presents with warm, flushed skin. Which mechanism explains this?", "options": ["Inflammatory mediators cause vasodilation and capillary leak", "A sympathetic surge causes intense vasoconstriction", "Heart rate falls and output rises", "Afterload rises sharply"], "correct": 0, "explain": "In distributive shock, mediators dilate vessels and increase capillary permeability. Resistance falls, skin stays warm, and pressure falls despite a high output.", "why": ["Correct. Vasodilation and leak produce the warm picture.", "Vasoconstriction gives cool, mottled skin, more typical of hypovolemic or cardiogenic shock.", "Heart rate usually rises, not falls.", "Afterload typically falls in distributive shock."]}, {"type": "mech", "q": "Which step is missing: blood loss, falling preload, falling stroke volume, [?], falling blood pressure?", "options": ["Falling cardiac output", "Rising stroke volume", "Rising preload", "Falling heart rate"], "correct": 0, "explain": "Preload and stroke volume fall, so cardiac output falls, and pressure follows output. Heart rate rises, not falls, as compensation.", "why": ["Correct. Output links stroke volume to pressure.", "Stroke volume is falling, not rising.", "Preload is falling as volume is lost.", "Heart rate rises through sympathetic compensation."]}, {"type": "mech", "q": "Which receptors detect the pressure change in the baroreceptor reflex?", "options": ["Baroreceptors in the carotid sinus and aortic arch", "Chemoreceptors in the medulla", "Stretch receptors in the lungs", "Pain receptors in the skin"], "correct": 0, "explain": "Baroreceptors sit in the walls of the carotid sinus and aortic arch and respond to stretch. Central chemoreceptors handle CO2 and pH, and pulmonary stretch receptors handle lung inflation.", "why": ["Correct. These are the pressure sensors for the reflex.", "Central chemoreceptors sense CO2 and pH, not pressure.", "Pulmonary stretch receptors regulate breathing, not blood pressure.", "Pain receptors have no role in the baroreflex."]}, {"type": "scenario", "vignette": "A 24-year-old soldier has a gunshot wound to the thigh. Heart rate 128, blood pressure 118/92, respiratory rate 24. He is anxious and his hands are cool.", "q": "Which combination best explains the blood pressure and the narrow pulse pressure?", "options": ["Reduced stroke volume with vasoconstriction and tachycardia", "Increased stroke volume with vasodilation", "Reduced heart rate with increased preload", "Increased hemoglobin with reduced afterload"], "correct": 0, "explain": "Pulse pressure is 26 mmHg, which is narrow. Blood loss lowers stroke volume, and compensation raises heart rate and resistance. That combination keeps systolic pressure up while narrowing the gap to diastolic, and it sacrifices skin flow, hence cool hands.", "why": ["Correct. Low stroke volume plus high resistance narrows pulse pressure.", "Vasodilation widens pulse pressure and gives warm skin.", "Heart rate is fast here, not slow.", "Hemoglobin does not change acutely and afterload is not reduced."]}, {"type": "scenario", "vignette": "The same soldier still has a systolic pressure of 118 mmHg.", "q": "Why is the systolic pressure still normal despite major blood loss?", "options": ["Compensation through tachycardia and vasoconstriction is holding it up, so hypotension is a late sign", "Blood pressure is unrelated to circulating volume", "The hemorrhage has stopped and volume is normal", "Pain raises stroke volume"], "correct": 0, "explain": "Baroreceptor-driven increases in heart rate and vascular tone preserve systolic pressure for a time. The cost is reduced flow to skin, gut and kidney, which is why mental status, skin signs, capillary refill and urine output matter more than a single pressure.", "why": ["Correct. Normal pressure here reflects compensation, not adequate perfusion.", "Pressure falls once compensation is outpaced, so it is related, just late.", "Nothing in the case shows the bleeding stopped.", "Pain raises heart rate and resistance; it does not raise stroke volume."]}, {"type": "scenario", "vignette": "After a bee sting a patient develops facial swelling, wheeze, stridor and blood pressure 78/40, with widespread hives.", "q": "Which mechanism best explains the low blood pressure?", "options": ["Widespread vasodilation and capillary leak from mast cell mediators", "Pump failure from myocardial infarction", "Physical obstruction to cardiac filling", "External hemorrhage"], "correct": 0, "explain": "Mast cell mediators dilate vessels and increase permeability, so resistance falls and plasma leaves the circulation. That is distributive shock, and it coexists with airway swelling and bronchospasm.", "why": ["Correct. Vasodilation plus leak lowers pressure.", "There is no evidence of pump failure; the timing follows the sting.", "Obstructive shock needs tamponade, tension pneumothorax or similar.", "No bleeding is described."]}, {"type": "scenario", "vignette": "A 61-year-old with pneumonia is warm and flushed. Heart rate 122, blood pressure 86/44, lactate 4.2 mmol/L, capillary refill 4 seconds.", "q": "Which shock category and mechanism fit best?", "options": ["Distributive: vasodilation and maldistributed flow", "Cardiogenic: the pump cannot generate output", "Hypovolemic: circulating volume is lost", "Obstructive: filling is mechanically blocked"], "correct": 0, "explain": "Infection-driven inflammation dilates vessels and shunts flow away from capillary beds, so oxygen use fails and lactate rises. Warm skin with low pressure is the classic distributive pattern.", "why": ["Correct. Warm, flushed and hypotensive with rising lactate fits distributive shock.", "Cardiogenic shock usually shows cool skin and congestion.", "There is no described fluid or blood loss.", "No obstructive cause is described."]}, {"type": "scenario", "vignette": "A patient with diabetes is confused and sweating. Blood glucose is 52 mg/dL.", "q": "Which counter-regulatory response is expected first?", "options": ["Glucagon release, then liver glycogen breakdown raises glucose", "Insulin release, which lowers glucose further", "Aldosterone release, which retains sodium", "ADH release, which retains water"], "correct": 0, "explain": "Falling glucose reduces insulin and increases glucagon. Glucagon drives hepatic glycogen breakdown and glucose release, and sweating and confusion are typical warning signs of hypoglycemia.", "why": ["Correct. Glucagon is the main rapid counter-regulatory hormone.", "Insulin is suppressed when glucose is low.", "Aldosterone regulates sodium and volume, not glucose.", "ADH regulates water balance, not glucose."]}, {"type": "scenario", "vignette": "A patient with a severe head injury develops rising blood pressure and a slowing heart rate.", "q": "Which mechanism best explains this pattern?", "options": ["Raised intracranial pressure reduces cerebral perfusion, triggering a sympathetic pressure response; baroreceptors then slow the heart", "Pain alone raises pressure and slows the heart", "Hypovolemia with vasodilation slows the heart", "High arterial oxygen slows the heart"], "correct": 0, "explain": "This is the Cushing pattern: hypertension with bradycardia in raised intracranial pressure. The hypertension is a response to inadequate cerebral perfusion, and the bradycardia follows from baroreceptor firing at the higher pressure. It is a late and ominous sign.", "why": ["Correct. Pressure rises to defend cerebral flow, and the baroreflex slows the rate.", "Pain usually raises both pressure and heart rate.", "Hypovolemia raises, not lowers, heart rate.", "Oxygen does not produce this pattern."]}, {"type": "scenario", "vignette": "A patient with an opioid overdose has a respiratory rate of 6 per minute with shallow breathing. SpO2 is 88%.", "q": "Which set of changes is expected on blood gas?", "options": ["Higher CO2, lower PaO2, lower pH", "Lower CO2, higher PaO2, higher pH", "Higher CO2 with higher pH", "Normal CO2 with normal pH"], "correct": 0, "explain": "Opioids depress respiratory drive, so alveolar ventilation falls. Carbon dioxide is retained, alveolar oxygen falls and pH drops: respiratory acidosis with hypoxemia.", "why": ["Correct. Hypoventilation retains CO2 and lowers oxygen and pH.", "This is hyperventilation, the opposite direction.", "Retained CO2 lowers pH, it does not raise it.", "Ventilation is clearly inadequate, so values shift."]}, {"type": "scenario", "vignette": "A patient with a stab wound to the chest becomes hypotensive with distended neck veins and muffled heart sounds.", "q": "Which mechanism best fits?", "options": ["Obstructive: fluid in the pericardium impairs ventricular filling", "Distributive: widespread vasodilation", "Hypovolemic: blood loss alone", "Cardiogenic: primary pump muscle failure"], "correct": 0, "explain": "Fluid in the pericardial sac raises pressure around the heart and limits filling, so stroke volume and output fall even though the muscle itself may be intact. Distended neck veins with hypotension point away from simple blood loss.", "why": ["Correct. Impaired filling is the obstructive mechanism.", "Distributive shock gives low resistance and usually flat neck veins.", "Blood loss alone would not distend neck veins.", "The muscle is not the primary problem here."]}];
+
+const TYPE_LABEL = {mcq:"Recall", mech:"Mechanism", tf:"True / False", scenario:"Clinical scenario"};
+const examItems = questions.map(q => ({type:"mcq", q:q[0], options:q[1], correct:q[2], explain:q[3]})).concat(EXTRA);
+
+let mechSel = 0, mechStep = 0, connSel = null, condSel = null, condTimer = null, loopEx = HORMONES[0].id, loopSel = null;
+const simState = {loss:20, comp:true, hb:13, spo2:97, co:5};
+
+function wrapSvg(text, max) {
+  let words = String(text).split(" "), lines = [], line = "";
+  words.forEach(w => {
+    if (line && (line + " " + w).length > max) { lines.push(line); line = w; }
+    else { line = line ? line + " " + w : w; }
+  });
+  if (line) lines.push(line);
+  return lines;
+}
+
+/* ---------------- mechanisms ---------------- */
+function mechanismsPage() {
+  return `<h2>Mechanism Flow Charts</h2>
+    <p class="muted">Pick a mechanism, then move through it one step at a time. Each step says what changed and why the next step follows. All six are negative feedback loops or chains that end in failure.</p>
+    <div class="picker">${MECHS.map((m,i)=>`<button data-mech="${i}" class="${i===mechSel?"on":""}">${m.name}</button>`).join("")}</div>
+    <div id="mechWrap">${mechBody()}</div>`;
+}
+
+function mechBody() {
+  let m = MECHS[mechSel], step = m.steps[mechStep];
+  return panel(m.name, `
+    <p class="muted">${m.intro}</p>
+    <div class="flow">${m.steps.map((st,i)=>
+      `<button class="step ${i===mechStep?"active":""}" data-mstep="${i}">${i+1}. ${st.s}</button>`
+      + (i<m.steps.length-1 ? '<span class="arrow">&#8594;</span>' : "")
+    ).join("")}</div>
+    <div class="step-detail"><b>Step ${mechStep+1} of ${m.steps.length}: ${step.s}</b><p>${step.d}</p></div>
+    <div class="exam-actions">
+      <button data-mprev ${mechStep===0?"disabled":""}>Previous step</button>
+      <button class="primary" data-mnext ${mechStep===m.steps.length-1?"disabled":""}>Next step</button>
+    </div>
+    <p class="muted"><b>Loop note:</b> ${m.note}</p>`);
+}
+
+/* ---------------- connection map ---------------- */
+function connectionsPage() {
+  return `<h2>Connection Map</h2>
+    <p class="muted">Cardiac output, pressure, resistance, perfusion and oxygen delivery are one connected system. Select a box to highlight its links and read what each relationship means.</p>
+    <div id="mapWrap">${mapSvg()}</div>
+    <div id="mapDetail">${mapDetail()}</div>`;
+}
+
+function mapSvg() {
+  let edges = MAP_LINKS.map(l => {
+    let A = MAP_NODES.find(n=>n.id===l.a), B = MAP_NODES.find(n=>n.id===l.b);
+    let on = connSel && (l.a===connSel || l.b===connSel);
+    return {A:A, B:B, l:l, on:on};
+  });
+  let lines = edges.map(e=>`<line class="edge ${e.on?"on":""}" x1="${e.A.x}" y1="${e.A.y}" x2="${e.B.x}" y2="${e.B.y}"></line>`).join("");
+  let labels = edges.filter(e=>e.on).map(e=>{
+    let best=null, bestGap=-1;
+    [0.3, 0.5, 0.7].forEach(t=>{
+      let px=e.A.x+(e.B.x-e.A.x)*t, py=e.A.y+(e.B.y-e.A.y)*t;
+      let gap=Math.min(...MAP_NODES.map(n=>Math.hypot((px-n.x)/78,(py-n.y)/34)));
+      if(gap>bestGap){bestGap=gap; best=[px,py];}
+    });
+    if(bestGap < 1.15) return "";
+    return `<text x="${best[0]}" y="${best[1]-6}" text-anchor="middle" font-size="9.5" fill="#285e59" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">${e.l.rel}</text>`;
+  }).join("");
+  let nodes = MAP_NODES.map(n=>{
+    let lines = wrapSvg(n.label, 13);
+    let text = lines.map((ln,i)=>`<text x="${n.x}" y="${n.y - (lines.length-1)*7 + i*14 + 4}" text-anchor="middle">${ln}</text>`).join("");
+    return `<g class="node ${connSel===n.id?"sel":""}" data-cnode="${n.id}"><rect x="${n.x-59}" y="${n.y-21}" width="118" height="42" rx="9"></rect>${text}</g>`;
+  }).join("");
+  return `<svg class="cmap" viewBox="0 0 720 450" width="100%" role="img" aria-label="Connection map of cardiac output, pressure, resistance, perfusion and oxygen delivery">${lines}${nodes}${labels}</svg>`;
+}
+
+function mapDetail() {
+  if (!connSel) return panel("HOW TO READ THIS", `<p class="muted">Select any box. Linked boxes stay highlighted, relationship labels appear on the lines where there is room, and every relationship is listed here with direction.</p>`);
+  let n = MAP_NODES.find(x=>x.id===connSel);
+  let out = MAP_LINKS.filter(l=>l.a===connSel).map(l=>`<li>${MAP_NODES.find(x=>x.id===l.b).label}: ${l.rel}</li>`);
+  let inn = MAP_LINKS.filter(l=>l.b===connSel).map(l=>`<li>${MAP_NODES.find(x=>x.id===l.a).label}: ${l.rel}</li>`);
+  return panel(n.label, `<p>${n.d}</p>`
+    + (out.length ? `<p><b>Affects</b></p><ul class="why">${out.join("")}</ul>` : "")
+    + (inn.length ? `<p><b>Influenced by</b></p><ul class="why">${inn.join("")}</ul>` : ""));
+}
+
+/* ---------------- diagrams ---------------- */
+function diagramsPage() {
+  return `<h2>Interactive Diagrams</h2>
+    <p class="muted">Two systems you can click through. Both are schematics for learning, not anatomically exact drawings.</p>
+    ${panel("CARDIAC CONDUCTION SYSTEM", `
+      <div id="condWrap">${condSvg()}</div>
+      <div id="condDetail">${condDetail()}</div>
+      <div class="exam-actions">
+        <button class="primary" data-cplay="play">Play the impulse</button>
+        <button data-cplay="stop">Stop</button>
+      </div>
+      <p class="muted">The AV delay matters: without it the atria and ventricles would contract at the same moment and filling would suffer.</p>`)}
+    ${panel("HORMONAL FEEDBACK LOOPS", `
+      <div class="picker">${HORMONES.map(h=>`<button data-hormone="${h.id}" class="${h.id===loopEx?"on":""}">${h.name}</button>`).join("")}</div>
+      <div id="loopWrap">${loopSvg()}</div>
+      <div id="loopDetail">${loopDetail()}</div>
+      <p class="muted">The arrow leaving the last step is the loop closing: the effect reduces the original stimulus.</p>`)}`;
+}
+
+function condSvg() {
+  let pairs = [["sa","av"],["av","his"],["his","lbb"],["his","rbb"],["lbb","purkinje"],["rbb","purkinje"]];
+  let get = id => COND.find(c=>c.id===id);
+  let lines = pairs.map(p=>{
+    let A=get(p[0]), B=get(p[1]);
+    return `<line class="edge" x1="${A.x}" y1="${A.y+17}" x2="${B.x}" y2="${B.y-17}"></line>`;
+  }).join("");
+  let nodes = COND.map(c=>`<g class="st ${condSel===c.id?"sel":""}" data-cond="${c.id}"><rect x="${c.x-66}" y="${c.y-17}" width="132" height="34" rx="8"></rect><text x="${c.x}" y="${c.y+4}" text-anchor="middle">${c.label}</text></g>`).join("");
+  return `<svg class="cond" id="condSvg" viewBox="0 0 640 390" width="100%" role="img" aria-label="Schematic of the cardiac conduction system">
+    <rect x="40" y="30" width="560" height="340" rx="16" fill="#fbfdfc" stroke="#e2ece9"></rect>
+    <text x="52" y="50" font-size="10" fill="#8fa6a1">heart (schematic)</text>
+    ${lines}${nodes}</svg>`;
+}
+
+function condDetail() {
+  if (!condSel) return `<p class="muted">Select a structure, or play the impulse from the SA node to the Purkinje fibers.</p>`;
+  let c = COND.find(x=>x.id===condSel);
+  return `<div class="step-detail"><b>${c.label}</b><p>${c.d}</p></div>`;
+}
+
+function loopSvg() {
+  let ex = HORMONES.find(h=>h.id===loopEx);
+  let P = [[320,70],[520,140],[520,280],[320,350],[120,280],[120,140]];
+  let R = 54, edges = "";
+  for (let i=0;i<6;i++) {
+    let a=P[i], b=P[(i+1)%6];
+    let dx=b[0]-a[0], dy=b[1]-a[1], len=Math.hypot(dx,dy), ux=dx/len, uy=dy/len;
+    let x1=a[0]+ux*(R+4), y1=a[1]+uy*(R+4), x2=b[0]-ux*(R+14), y2=b[1]-uy*(R+14);
+    edges += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#c2d1cd" stroke-width="1.8" marker-end="url(#loopArrow)"></line>`;
+  }
+  let nodes = ex.boxes.map((b,i)=>{
+    let p=P[i], lines=wrapSvg(b.l,12);
+    return `<g class="lnode" data-loopnode="${i}"><circle cx="${p[0]}" cy="${p[1]}" r="${R}" fill="${loopSel===i?"#e8f5ed":"#fff"}" stroke="${loopSel===i?"#285e59":"#c9d8d4"}" stroke-width="${loopSel===i?2.5:1.5}"></circle>`
+      + lines.map((ln,k)=>`<text x="${p[0]}" y="${p[1] - (lines.length-1)*6 + k*12 + 4}" text-anchor="middle" font-size="10" fill="#172b2d">${ln}</text>`).join("")
+      + `</g>`;
+  }).join("");
+  return `<svg class="loop" viewBox="0 0 640 420" width="100%" role="img" aria-label="Hormonal feedback loop">
+    <defs><marker id="loopArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8fa6a1"></path></marker></defs>
+    ${edges}${nodes}</svg>`;
+}
+
+function loopDetail() {
+  let ex = HORMONES.find(h=>h.id===loopEx);
+  if (loopSel===null) return `<p class="muted">Select a step. This loop is negative feedback: the last step reduces the first stimulus.</p>`;
+  let b = ex.boxes[loopSel];
+  return `<div class="step-detail"><b>Step ${loopSel+1}: ${b.l}</b><p>${b.d}</p></div>`;
+}
+
+/* ---------------- simulations ---------------- */
+function simulationsPage() {
+  return `<h2>Simulations</h2>
+    <p class="muted">Change one variable and watch the consequences. These are simplified teaching models with linear assumptions, not predictions for a real patient.</p>
+    ${panel("BLOOD LOSS AND COMPENSATION", `
+      <div class="sim-field"><label for="simLoss">Blood volume lost: <b id="lossVal">${simState.loss}%</b></label>
+      <input type="range" id="simLoss" min="0" max="45" step="1" value="${simState.loss}"></div>
+      <label class="sim-check"><input type="checkbox" id="simComp" ${simState.comp?"checked":""}> Baroreflex compensation on</label>
+      <div class="sim-out" id="cvOut">${cvTiles()}</div>
+      <p class="muted">With compensation off, stroke volume falls and nothing defends pressure. With it on, rate and resistance rise, so pressure is held while output and skin flow fall.</p>`)}
+    ${panel("OXYGEN DELIVERY", `
+      <div class="sim-field"><label for="simHb">Hemoglobin: <b id="hbVal">${simState.hb}</b> g/dL</label>
+      <input type="range" id="simHb" min="5" max="18" step="0.5" value="${simState.hb}"></div>
+      <div class="sim-field"><label for="simSpo2">Oxygen saturation: <b id="spo2Val">${simState.spo2}%</b></label>
+      <input type="range" id="simSpo2" min="70" max="100" step="1" value="${simState.spo2}"></div>
+      <div class="sim-field"><label for="simCo">Cardiac output: <b id="coVal">${simState.co.toFixed(1)}</b> L/min</label>
+      <input type="range" id="simCo" min="2" max="10" step="0.5" value="${simState.co}"></div>
+      <div class="sim-out" id="oxOut">${oxTiles()}</div>
+      <p class="muted">Delivery is content times flow. A normal saturation with low hemoglobin or low output can still leave delivery short.</p>`)}`;
+}
+
+function cvModel() {
+  let L = simState.loss;
+  let sv = 70 * (1 - 0.016 * L); if (sv < 15) sv = 15;
+  let hr = simState.comp ? Math.min(70 + 1.4 * L, 170) : 70;
+  let svr = simState.comp ? 1550 * (1 + 0.004 * L) : 1550;
+  let co = hr * sv / 1000;
+  let map = co * (svr / 80);
+  return {sv:sv, hr:hr, co:co, map:map, svr:svr};
+}
+
+function io(lbl, val, unit) {
+  return `<div class="io"><b>${val}</b><span class="muted">${lbl}${unit?" ("+unit+")":""}</span></div>`;
+}
+
+function cvTiles() {
+  let m = cvModel(), note;
+  if (m.map >= 65 && m.co >= 4) note = "Pressure is being held by tachycardia and vasoconstriction while stroke volume is low. A normal pressure here is not reassurance.";
+  else if (m.map >= 65) note = "Pressure is held but cardiac output is low. Flow, not pressure, is the limiting problem.";
+  else note = "Hypotension: compensation is no longer keeping up." + (simState.comp ? "" : " Compensation is off, so pressure falls as soon as volume does.");
+  return io("Heart rate", Math.round(m.hr), "beats/min")
+    + io("Stroke volume", Math.round(m.sv), "mL")
+    + io("Cardiac output", m.co.toFixed(1), "L/min")
+    + io("Mean arterial pressure", Math.round(m.map), "mmHg")
+    + `<p class="muted" style="grid-column:1/-1">${note}</p>`;
+}
+
+function oxTiles() {
+  let cao2 = 1.34 * simState.hb * (simState.spo2 / 100);
+  let do2 = cao2 * simState.co * 10;
+  let note = do2 >= 850 ? "Delivery is in the usual adult resting range."
+    : do2 >= 600 ? "Delivery is below the usual resting range."
+    : "Delivery is low.";
+  let driver = simState.hb < 10 ? "Hemoglobin is the main limit here."
+    : simState.co < 4 ? "Cardiac output is the main limit here."
+    : simState.spo2 < 90 ? "Saturation is the main limit here."
+    : "No single input is obviously limiting.";
+  return io("Arterial oxygen content", cao2.toFixed(1), "mL/dL")
+    + io("Oxygen delivery", Math.round(do2), "mL/min")
+    + `<p class="muted" style="grid-column:1/-1">${note} ${driver}</p>`;
+}
+
+/* ---------------- home ---------------- */
+function home() {
+  return `
+  <h2>Your Study Dashboard</h2>
+  <div class="grid">
+    ${[
+      ["systems","🫀","Body Systems","Learn the 11 systems and their functions."],
+      ["terms","📖","Terminology","Simple and precise definitions for 74 terms."],
+      ["mech","🔁","Mechanisms","Step through cause and effect flow charts."],
+      ["connect","🕸️","Connections","See how flow, pressure and resistance link."],
+      ["diagrams","⚡","Diagrams","Cardiac conduction and hormonal loops."],
+      ["sims","🎛️","Simulations","Change volume, saturation and output."],
+      ["vitals","📊","Vital Signs","Study adult vital signs and formulas."],
+      ["shock","🚑","Shock & Trauma","Understand perfusion failure and trauma physiology."],
+      ["cards","🗂️","Flashcards","Practice recall with study cards."],
+      ["quiz","✍️","Exam Practice","Test yourself with " + examItems.length + " mixed items."]
+    ].map(x=>`
+      <button class="tile" data-go="${x[0]}" aria-label="${x[2]}">
+        <h2 aria-hidden="true">${x[1]}</h2>
+        <b>${x[2]}</b>
+        <p class="muted">${x[3]}</p>
+      </button>`).join("")}
+  </div>
+  ${panel("THE FOUR KEY PROCESSES",`
+    <div class="grid">
+      <div class="tile plain"><b>Ventilation</b><p>Air movement</p></div>
+      <div class="tile plain"><b>Respiration</b><p>Gas exchange</p></div>
+      <div class="tile plain"><b>Oxygenation</b><p>Oxygen availability</p></div>
+      <div class="tile plain"><b>Perfusion</b><p>Blood delivery</p></div>
+    </div>`)}
+  `;
+}
+
+/* ---------------- exam ---------------- */
+function quizPage() {
+  let item = examItems[qi];
+  let selected = answers[qi];
+  let isAnswered = selected !== undefined;
+  let isCorrect = isAnswered && Number(selected) === item.correct;
+  let score = examItems.reduce((n,x,i)=> n + (answers[i]!==undefined && Number(answers[i])===x.correct ? 1 : 0), 0);
+  let answeredCount = Object.keys(answers).filter(k=>Number(k)<examItems.length).length;
+  let progress = answeredCount / examItems.length * 100;
+  let allDone = answeredCount === examItems.length;
+
+  let options = item.options.map((a,i)=>`
+      <button class="option
+        ${isAnswered && i===Number(selected) ? (isCorrect ? "correct" : "wrong") : ""}
+        ${isAnswered && i===item.correct ? "correct" : ""}"
+        data-answer="${i}" ${isAnswered?"disabled":""}>
+        ${"ABCD"[i]}. ${a}
+        ${isAnswered && i===item.correct ? " &#10003;" : ""}
+        ${isAnswered && i===Number(selected) && !isCorrect ? " &#10007;" : ""}
+      </button>`).join("");
+
+  let feedback = isAnswered ? `
+        <div class="feedback ${isCorrect?"good":"bad"}">
+          <b>${isCorrect ? "Correct." : "Not quite. The correct answer is " + "ABCD"[item.correct] + "."}</b>
+          <p>${item.explain}</p>
+          ${!isCorrect ? `<p><b>Correct answer:</b> ${item.options[item.correct]}</p>` : ""}
+          ${item.why ? `<p><b>Why each option:</b></p><ul class="why">${item.why.map((w,i)=>`<li>${"ABCD"[i]}. ${w}</li>`).join("")}</ul>` : ""}
+        </div>` : `<p class="muted">Select one answer. The explanation appears after you answer, whether you are right or wrong.</p>`;
+
+  return `<h2>Practice Examination</h2>
+    <p class="muted">Mixed item types: recall, mechanism, true or false, and clinical scenarios. Every item explains the answer after you answer it.</p>
+    <div class="exam-meta">
+      <b>Item ${qi+1} of ${examItems.length}</b>
+      <b>Score: ${score} / ${answeredCount} answered</b>
+    </div>
+    <div class="progress"><div style="width:${progress}%"></div></div>
+    <span class="badge">${TYPE_LABEL[item.type] || "Recall"}</span>
+    ${item.vignette ? `<div class="vignette"><b>Scenario:</b> ${item.vignette}</div>` : ""}
+    ${panel(item.q, options + feedback)}
+    <div class="exam-actions">
+      <button id="prev" ${qi===0?"disabled":""}>Previous</button>
+      <button class="primary" id="next" ${!isAnswered?"disabled":""}>${qi===examItems.length-1 ? "View results" : "Next item"}</button>
+      <button id="reset">Restart exam</button>
+    </div>
+    ${allDone ? panel("EXAM COMPLETE", `
+      <h2>${score} / ${examItems.length}</h2>
+      <p>${Math.round(score/examItems.length*100)}% correct</p>
+      <p>${score/examItems.length>=0.8 ? "Strong work. Review any missed items and the explanations behind them." : "Read the explanation for every missed item, then work through the mechanism charts for the ones that repeat."}</p>
+    `) : ""}
+    <p class="muted">Practice only. Not an official Army exam. Use current course materials and applicable protocols for clinical decisions.</p>`;
+}
+
+/* ---------------- interactions ---------------- */
+function refreshMech() {
+  let wrap = document.getElementById("mechWrap");
+  if (!wrap) return;
+  document.querySelectorAll("[data-mech]").forEach(b=>b.classList.toggle("on", Number(b.dataset.mech)===mechSel));
+  wrap.innerHTML = mechBody();
+}
+
+function refreshMap() {
+  let wrap = document.getElementById("mapWrap");
+  if (!wrap) return;
+  wrap.innerHTML = mapSvg();
+  let d = document.getElementById("mapDetail");
+  if (d) d.innerHTML = mapDetail();
+}
+
+function refreshLoop(rebuild) {
+  let wrap = document.getElementById("loopWrap");
+  if (!wrap) return;
+  document.querySelectorAll("[data-hormone]").forEach(b=>b.classList.toggle("on", b.dataset.hormone===loopEx));
+  if (rebuild) wrap.innerHTML = loopSvg();
+  let d = document.getElementById("loopDetail");
+  if (d) d.innerHTML = loopDetail();
+}
+
+function stopCond() {
+  if (condTimer) { clearInterval(condTimer); condTimer = null; }
+}
+
+function setCond(id) {
+  condSel = id;
+  let svg = document.getElementById("condSvg");
+  if (!svg) { stopCond(); return; }
+  svg.querySelectorAll("[data-cond]").forEach(g=>g.classList.toggle("sel", g.dataset.cond===id));
+  let d = document.getElementById("condDetail");
+  if (d) d.innerHTML = condDetail();
+}
+
+function playCond() {
+  stopCond();
+  let i = 0;
+  setCond(COND_ORDER[0]);
+  condTimer = setInterval(()=>{
+    i++;
+    if (i >= COND_ORDER.length) { stopCond(); return; }
+    setCond(COND_ORDER[i]);
+  }, 700);
+}
+
+document.addEventListener("click", function(ev){
+  let el = ev.target.closest("[data-mech],[data-mstep],[data-mnext],[data-mprev],[data-cnode],[data-cond],[data-cplay],[data-hormone],[data-loopnode]");
+  if (!el) return;
+  if (el.hasAttribute("data-mech")) { mechSel = Number(el.dataset.mech); mechStep = 0; refreshMech(); return; }
+  if (el.hasAttribute("data-mstep")) { mechStep = Number(el.dataset.mstep); refreshMech(); return; }
+  if (el.hasAttribute("data-mnext")) { if (mechStep < MECHS[mechSel].steps.length-1) mechStep++; refreshMech(); return; }
+  if (el.hasAttribute("data-mprev")) { if (mechStep > 0) mechStep--; refreshMech(); return; }
+  if (el.hasAttribute("data-cnode")) { connSel = (connSel===el.dataset.cnode ? null : el.dataset.cnode); refreshMap(); return; }
+  if (el.hasAttribute("data-cond")) { stopCond(); setCond(el.dataset.cond); return; }
+  if (el.hasAttribute("data-cplay")) { if (el.dataset.cplay==="stop") stopCond(); else playCond(); return; }
+  if (el.hasAttribute("data-hormone")) { loopEx = el.dataset.hormone; loopSel = null; refreshLoop(true); return; }
+  if (el.hasAttribute("data-loopnode")) { loopSel = Number(el.dataset.loopnode); refreshLoop(true); return; }
+});
+
+document.addEventListener("input", function(ev){
+  let id = ev.target.id;
+  if (id === "simLoss") {
+    simState.loss = Number(ev.target.value);
+    let l = document.getElementById("lossVal"); if (l) l.textContent = simState.loss + "%";
+    let o = document.getElementById("cvOut"); if (o) o.innerHTML = cvTiles();
+    return;
+  }
+  if (id === "simHb" || id === "simSpo2" || id === "simCo") {
+    if (id === "simHb") simState.hb = Number(ev.target.value);
+    if (id === "simSpo2") simState.spo2 = Number(ev.target.value);
+    if (id === "simCo") simState.co = Number(ev.target.value);
+    let a = document.getElementById("hbVal"); if (a) a.textContent = simState.hb;
+    let b = document.getElementById("spo2Val"); if (b) b.textContent = simState.spo2 + "%";
+    let c = document.getElementById("coVal"); if (c) c.textContent = simState.co.toFixed(1);
+    let o = document.getElementById("oxOut"); if (o) o.innerHTML = oxTiles();
+  }
+});
+
+document.addEventListener("change", function(ev){
+  if (ev.target.id === "simComp") {
+    simState.comp = ev.target.checked;
+    let o = document.getElementById("cvOut"); if (o) o.innerHTML = cvTiles();
+  }
+});
+
+render();
+</script>
+</body>
+</html>
